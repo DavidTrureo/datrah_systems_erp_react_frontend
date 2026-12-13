@@ -1,46 +1,86 @@
-# Datrah Systems ERP - Frontend
+# Datrah Systems ERP - Frontend (Web & Mobile)
 
-Bienvenido al frontend de **Datrah Systems ERP**, una solución integral moderna de punto de venta (POS) y planificación de recursos empresariales.
+Interfaz de usuario moderna de **Datrah Systems ERP (Facturación ERP)**, orientada a Punto de Venta (POS), inventario, tesorería y contabilidad, con soporte para **Web (PWA)** y aplicaciones nativas **Android / iOS** mediante Capacitor.
 
-## 🚀 Tecnologías
+---
 
-Este proyecto está construido utilizando las últimas tecnologías para garantizar un rendimiento óptimo y una experiencia de usuario (UX) excepcional:
+## Stack Tecnológico
 
-- **React 18** (Librería principal UI)
-- **TypeScript** (Tipado fuerte)
-- **Vite** (Empaquetador ultrarrápido)
-- **Tailwind CSS v4** (Sistema de diseño utilitario, Dark Theme, Glassmorphism)
-- **Lucide React** (Iconografía limpia y moderna)
-- **jsPDF & autoTable** (Generación de reportes financieros y cotizaciones en PDF)
+- **React 19** (`19.2.x`) con **Code Splitting (`React.lazy` + `Suspense`)**
+- **TypeScript 6** y **Vite 8**
+- **Tailwind CSS v4** (Dark Theme / Obsidian Glassmorphism con `@theme`)
+- **React Router 7**
+- **Recharts 3** (gráficos de ventas y analítica)
+- **Lucide React** (iconografía)
+- **jsPDF 4 + jspdf-autotable 5** (generación de cotizaciones, tickets y reportes PDF)
+- **SheetJS (`xlsx`)** (exportación e importación de planillas Excel/CSV)
+- **html5-qrcode** (escaneo de códigos de barras y QR con cámara)
+- **Capacitor 8** (`@capacitor/android`, `@capacitor/ios`, `CapacitorHttp`)
+- **Oxlint** (análisis estático rápido)
 
-## 📦 Módulos Principales
+---
 
-El sistema está dividido en módulos de negocio altamente especializados:
+## Módulos y Funcionalidades
 
-- 📊 **Dashboard**: Resumen financiero en tiempo real, KPIs, alertas de bajo stock y gráficas.
-- 🛒 **Facturación (POS)**: Punto de venta fluido, con generación de tickets imprimibles y cálculo automático de impuestos/vueltos.
-- 📄 **Cotizaciones**: Creación, seguimiento y exportación de cotizaciones en PDF.
-- 📦 **Inventario**: Control estricto de stock, productos, categorías y ajuste de existencias.
-- 👥 **Clientes y Proveedores**: Gestión centralizada de entidades con su información fiscal.
-- 💰 **Finanzas**: Control de flujo de caja, cuentas por cobrar, cuentas por pagar y movimientos.
-- 🏛️ **Contabilidad**: Motor de doble partida (libro diario), libro mayor, balance general y estado de resultados.
-- ⚙️ **Administración**: Gestión de usuarios, roles de acceso y auditoría de la bitácora del sistema.
-- 🤖 **Datrah Copilot**: Asistente virtual inteligente integrado para consultas rápidas.
+- **Panel de Control (Dashboard)**: KPIs financieros en tiempo real, ventas por día, productos estrella y alertas de stock bajo.
+- **Facturación (POS)**: Carrito de venta, cálculo automático de impuestos y descuentos, múltiples métodos de pago, emisión/anulación, descarga de PDF y exportación de ventas a Excel.
+- **Cotizaciones**: Creación de presupuestos con días de validez, control de estado y generación de PDF.
+- **Inventario & Kardex**: Productos, categorías, precios/márgenes, alertas periódicas de bajo stock, escáner de códigos de barras/QR (`BarcodeScannerModal`) y movimientos de Kardex (entradas, salidas y ajustes).
+- **Compras y Proveedores**: Registro de abastecimiento con actualización de stock, compras a crédito y directorio de proveedores.
+- **Clientes**: Gestión centralizada de clientes e información fiscal.
+- **Tesorería / Finanzas**: Flujo de caja, Cuentas por Cobrar (CxC), Cuentas por Pagar (CxP), registro de abonos y **Conciliación Bancaria** (importación de cartolas bancarias Excel/CSV y emparejamiento automático o manual).
+- **Contabilidad (ERP)**: Plan de cuentas, comprobantes de doble partida (Libro Diario), Libro Mayor, Balance General y Estado de Resultados.
+- **Administración**: Gestión de usuarios, control de acceso por roles (`ADMIN`, `GERENCIA`, `VENTAS`, `BODEGA`, `FINANZAS`) y auditoría de bitácora.
+- **Productividad**:
+  - **Command Palette (`Ctrl+K` / `Cmd+K`)**: búsqueda global instantánea de páginas, clientes, productos, facturas y cuentas contables.
+  - **Datrah Copilot**: asistente flotante interactivo para consultas rápidas del ERP.
+  - **Navegación Responsive**: sidebar off-canvas optimizado para escritorio y dispositivos móviles.
 
-## 🛠️ Instalación y Configuración Local
+---
 
-1. Instalar las dependencias del proyecto:
-   ```bash
-   npm install
-   ```
+## Configuración e Instalación Local
 
-2. Iniciar el servidor de desarrollo:
-   ```bash
-   npm run dev
-   ```
+### Variables de Entorno
+El cliente HTTP (`src/api.ts`) lee la URL del backend desde `VITE_API_BASE_URL`:
+- `.env.development`: `VITE_API_BASE_URL=http://localhost:8081/api`
+- `.env.production`: URL pública de la API en producción (ej. Cloud Run / Render).
 
-El proyecto estará disponible localmente en `http://localhost:5173`.
+### Ejecutar en Desarrollo
+```bash
+npm install
+npm run dev
+```
+Disponible en `http://localhost:5173`.
 
-## 🎨 Arquitectura de Estilos (Tailwind v4)
+### Scripts Disponibles
 
-Se ha realizado una migración completa hacia **Tailwind CSS v4**. Las clases utilitarias reemplazan los estilos en línea y centralizan el diseño para mantener un estándar estricto visual. Se utiliza un tema oscuro por defecto con acentos de color (`--color-primary`, `--color-success`, etc.) integrados directamente en las directivas de `@theme` de Tailwind.
+| Script | Descripción |
+| :--- | :--- |
+| `npm run dev` | Inicia el servidor de desarrollo Vite |
+| `npm run build` | Verifica tipos (`tsc -b`) y genera el bundle de producción en `dist/` |
+| `npm run preview` | Previsualiza localmente el build de producción |
+| `npm run lint` | Ejecuta el linter `oxlint` |
+| `npm run cap:sync` | Compila la web y sincroniza el proyecto Android |
+| `npm run cap:build` | Genera APK debug (`DatrahERP.apk`) |
+| `npm run cap:build:release` | Genera APK release (`DatrahERP-Release.apk`) y actualiza `public/DatrahERP.apk` |
+| `npm run cap:install` | Instala el APK debug vía `adb` |
+| `npm run cap:install:release` | Instala el APK release vía `adb` |
+| `npm run cap:sync:ios` | Compila la web y sincroniza el proyecto iOS |
+| `npm run cap:open:ios` | Abre el proyecto iOS en Xcode |
+
+---
+
+## Despliegue Web (Firebase Hosting)
+
+La configuración de SPA rewrites está definida en `firebase.json` apuntando a `dist/`:
+
+```bash
+npm run build
+firebase deploy --only hosting
+```
+
+---
+
+## Arquitectura de Estilos (Tailwind v4)
+
+Los estilos globales residen en `src/index.css` usando `@import "tailwindcss/theme"` y `@import "tailwindcss/utilities"` con variables semánticas definidas en `@theme` (`--color-primary`, `--color-success`, `--color-danger`, `--color-warning`, `--color-muted`, `--color-darker`) sobre un tema oscuro por defecto con tipografía `Outfit`.
