@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "781174942845",
+    "project_id": "datrah-systems-erp",
+    "storage_bucket": "datrah-systems-erp.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:781174942845:android:b263f6afa6ec9d40441514",
+        "android_client_info": {
+          "package_name": "com.datrah.erp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDbKkKc-Dyn472nDtUcO4uzhZuVs3UVBSI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

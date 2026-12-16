@@ -1,6 +1,8 @@
 import { useState, useEffect, lazy, Suspense } from 'react';
 import Login from './pages/Login';
 import { api, type LoginResponse, type Producto } from './api';
+import { useToast } from './context/ToastContext';
+import { initPushNotifications } from './utils/pushNotifications';
 import { LayoutDashboard, ShoppingCart, Package, Users, Truck, LogOut, Bell, DollarSign, Book, FileText, Menu, X, Search, Loader2 } from 'lucide-react';
 
 // Carga diferida (Code Splitting) para que la pantalla inicial cargue en milisegundos
@@ -20,6 +22,7 @@ const CommandPalette = lazy(() => import('./components/CommandPalette').then(m =
 type ViewType = 'dashboard' | 'facturacion' | 'cotizaciones' | 'inventario' | 'clientes' | 'compras' | 'proveedores' | 'finanzas' | 'administracion' | 'contabilidad';
 
 export default function App() {
+  const { showSuccess } = useToast();
   const [currentUser, setCurrentUser] = useState<LoginResponse | null>(null);
   const [activeView, setActiveView] = useState<ViewType>('dashboard');
   const [loading, setLoading] = useState(true);
@@ -73,6 +76,9 @@ export default function App() {
   useEffect(() => {
     if (currentUser?.authenticated) {
       checkBajoStock();
+      initPushNotifications((title, body) => {
+        showSuccess(body ? `${title} — ${body}` : title);
+      });
       // Escuchar eventos globales de recarga de stock
       window.addEventListener('refresh-bajo-stock', checkBajoStock);
       // Chequear cada 15 segundos

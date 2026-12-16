@@ -383,7 +383,18 @@ export const api = {
     let url = `/contabilidad/resultados`;
     if (start && end) url += `?start=${start}&end=${end}`;
     return request<EstadoResultadosReport>(url);
-  }
+  },
+
+  // Notificaciones Push (FCM)
+  registrarFcmToken: (token: string) =>
+    request<{ ok: boolean; message: string }>('/auth/fcm-token', {
+      method: 'POST',
+      body: JSON.stringify({ token }),
+    }),
+  enviarNotificacionPrueba: () =>
+    request<{ ok: boolean; fcmInitialized: boolean; hasToken: boolean }>('/auth/fcm-test', {
+      method: 'POST',
+    }),
 };
 
 export interface CuentaContable {
