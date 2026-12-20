@@ -50,7 +50,10 @@ export default function Login({ onLoginSuccess }: LoginProps) {
     <div className="min-h-screen flex items-center justify-center p-4">
       <div className="modal-content !max-w-md w-full relative z-10 flex flex-col gap-6 shadow-2xl border border-white/10 backdrop-blur-md">
         <div className="text-center flex flex-col items-center">
-          <img src="/logo.png" alt="Datrah Systems ERP" className="w-48 mb-2 drop-shadow-2xl" />
+          <img src="/logo.png" alt="Datrah Core ERP" className="w-24 h-24 rounded-2xl mb-3 drop-shadow-2xl object-contain" />
+          <div className="text-center mb-2">
+            <h1 className="text-2xl font-extrabold tracking-tight text-white m-0">Datrah <span className="text-sky-400">Core</span> ERP</h1>
+          </div>
           <h1 className="text-xl font-bold text-white tracking-wide mt-2">Iniciar Sesión</h1>
           <p className="text-xs text-white/60">Ingresa tus credenciales para continuar</p>
         </div>

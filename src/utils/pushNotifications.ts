@@ -24,7 +24,7 @@ export async function initPushNotifications(onForegroundMessage?: (title: string
     // Crear canal de alta prioridad para Android 8+
     await PushNotifications.createChannel({
       id: 'datrah_erp_alerts',
-      name: 'Alertas Datrah ERP',
+      name: 'Alertas Datrah Core ERP',
       description: 'Notificaciones de stock crítico y ventas en tiempo real',
       importance: 5,
       visibility: 1,
@@ -49,7 +49,7 @@ export async function initPushNotifications(onForegroundMessage?: (title: string
       });
 
       await PushNotifications.addListener('pushNotificationReceived', (notification) => {
-        const title = notification.title || 'Datrah Systems ERP';
+        const title = notification.title || 'Datrah Core ERP';
         const body = notification.body || '';
         if (onForegroundMessage) {
           onForegroundMessage(title, body);

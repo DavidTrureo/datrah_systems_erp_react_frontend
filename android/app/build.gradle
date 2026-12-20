@@ -1,5 +1,9 @@
 apply plugin: 'com.android.application'
 
+base {
+    archivesName = "DatrahCoreERP-v1.0"
+}
+
 android {
     namespace = "com.datrah.erp"
     compileSdk = rootProject.ext.compileSdkVersion

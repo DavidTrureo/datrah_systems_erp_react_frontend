@@ -399,7 +399,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
           </div>
           <div className="flex items-center gap-1 text-slate-500">
             <span>Comando Rápido Universal</span>
-            <span className="text-indigo-400 font-semibold">• Datrah ERP</span>
+            <span className="text-indigo-400 font-semibold">• Datrah Core ERP</span>
           </div>
         </div>
       </div>

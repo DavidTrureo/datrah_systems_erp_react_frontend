@@ -965,7 +965,7 @@ ${itemsList ? `*Detalle de Productos:*\n${itemsList}\n\n` : ''}💳 *Método de 
               {/* Pie de Ticket */}
               <div className="text-center mt-5 pt-3 border-t border-dashed border-slate-300 text-[10px] text-slate-500 space-y-1">
                 <p className="font-semibold text-slate-700 m-0">¡Gracias por su preferencia!</p>
-                <p className="m-0">Datrah Systems ERP • Documento Tributario Electrónico</p>
+                <p className="m-0">Datrah Core ERP • Documento Tributario Electrónico</p>
               </div>
             </div>
 

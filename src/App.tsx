@@ -174,7 +174,11 @@ export default function App() {
       <aside className={`sidebar ${mobileMenuOpen ? 'open' : ''}`}>
         <div className="sidebar-top-bar">
           <div className="logo-container app-logo-container">
-            <img src="/logo.png" alt="Datrah Systems ERP" className="w-36 h-auto object-contain" />
+            <img src="/logo.png" alt="Datrah Core ERP" className="w-12 h-12 rounded-xl object-contain shadow-lg" />
+            <div className="flex flex-col leading-tight">
+              <span className="text-lg font-extrabold tracking-tight text-white">Datrah <span className="text-sky-400">Core</span></span>
+              <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-400">Enterprise ERP</span>
+            </div>
           </div>
           <button 
             className="sidebar-close-btn" 

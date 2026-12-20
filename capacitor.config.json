@@ -1,6 +1,6 @@
 {
   "appId": "com.datrah.erp",
-  "appName": "Datrah ERP",
+  "appName": "Datrah Core ERP",
   "webDir": "dist",
   "server": {
     "androidScheme": "https",

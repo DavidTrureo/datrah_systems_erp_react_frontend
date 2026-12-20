@@ -156,7 +156,7 @@ export default function Dashboard() {
           <h1 className="flex items-center gap-10 font-black text-2xl md:text-3xl">
             Panel de Control General
           </h1>
-          <p className="text-muted mt-2">Datrah Systems ERP • Monitor de métricas y rendimiento en tiempo real</p>
+          <p className="text-muted mt-2">Datrah Core ERP • Monitor de métricas y rendimiento en tiempo real</p>
         </div>
       </div>
 
