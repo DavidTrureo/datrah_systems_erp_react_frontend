@@ -60,6 +60,15 @@ export default function App() {
   };
 
   useEffect(() => {
+    const handleSessionExpired = () => {
+      setCurrentUser(null);
+      localStorage.removeItem('currentUser');
+    };
+    window.addEventListener('datrah-session-expired', handleSessionExpired);
+    return () => window.removeEventListener('datrah-session-expired', handleSessionExpired);
+  }, []);
+
+  useEffect(() => {
     // Cargar usuario autenticado de localStorage
     const savedUser = localStorage.getItem('currentUser');
     if (savedUser) {

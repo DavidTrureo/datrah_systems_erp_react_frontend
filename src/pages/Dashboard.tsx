@@ -160,7 +160,8 @@ export default function Dashboard({ onNavigate, currentUser }: DashboardProps) {
   }
 
   const barColors = ['#38bdf8', '#6366f1', '#10b981', '#f59e0b', '#ec4899'];
-  const firstName = (currentUser?.nombre || 'Administrador').split(' ')[0];
+  const rawName = (currentUser?.nombre || 'Administrador').trim();
+  const displayName = rawName.toLowerCase().startsWith('super ') ? rawName : rawName.split(' ')[0];
   const todayFormatted = new Date().toLocaleDateString('es-CL', {
     weekday: 'long',
     day: 'numeric',
@@ -220,7 +221,7 @@ export default function Dashboard({ onNavigate, currentUser }: DashboardProps) {
             EN LÍNEA · DATRAH CORE ERP
           </div>
           <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight text-white m-0">
-            Hola, {firstName}
+            Hola, {displayName}
           </h1>
           <p className="text-slate-400 text-xs sm:text-sm capitalize mt-1 m-0">
             {todayFormatted} · Resumen ejecutivo en tiempo real
@@ -565,7 +566,15 @@ export default function Dashboard({ onNavigate, currentUser }: DashboardProps) {
                 <BarChart data={productosEstrellaData} layout="vertical" margin={{ left: 0, right: 12, top: 0, bottom: 0 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.04)" horizontal={false} />
                   <XAxis type="number" stroke="#64748b" fontSize={10} tickLine={false} />
-                  <YAxis dataKey="nombre" type="category" stroke="#94a3b8" fontSize={11} tickLine={false} width={105} />
+                  <YAxis
+                    dataKey="nombre"
+                    type="category"
+                    stroke="#94a3b8"
+                    fontSize={11}
+                    tickLine={false}
+                    width={130}
+                    tickFormatter={(val: string) => (val && val.length > 18 ? `${val.slice(0, 18)}…` : val)}
+                  />
                   <Tooltip
                     contentStyle={{ backgroundColor: '#0f172a', borderColor: 'rgba(255,255,255,0.12)', borderRadius: '10px', color: 'white' }}
                     cursor={{ fill: 'rgba(255,255,255,0.03)' }}

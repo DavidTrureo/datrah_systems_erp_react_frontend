@@ -203,6 +203,10 @@ async function request<T>(path: string, options?: RequestInit): Promise<T> {
   });
 
   if (!response.ok) {
+    if ((response.status === 401 || response.status === 403) && !path.startsWith('/auth/login')) {
+      localStorage.removeItem('currentUser');
+      window.dispatchEvent(new CustomEvent('datrah-session-expired'));
+    }
     const errData = await response.json().catch(() => ({}));
     throw new Error(errData.message || `Error calling ${path}: ${response.statusText}`);
   }
