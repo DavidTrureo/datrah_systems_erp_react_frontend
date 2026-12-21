@@ -136,27 +136,27 @@ export default function App() {
   const renderActiveView = () => {
     switch (activeView) {
       case 'dashboard':
-        return <Dashboard />;
+        return <Dashboard onNavigate={handleNavigate} currentUser={currentUser} />;
       case 'inventario':
-        return canViewInventario ? <Inventario /> : <Dashboard />;
+        return canViewInventario ? <Inventario /> : <Dashboard onNavigate={handleNavigate} currentUser={currentUser} />;
       case 'facturacion':
-        return canViewFacturacion ? <Facturacion /> : <Dashboard />;
+        return canViewFacturacion ? <Facturacion /> : <Dashboard onNavigate={handleNavigate} currentUser={currentUser} />;
       case 'cotizaciones':
-        return canViewFacturacion ? <Cotizaciones /> : <Dashboard />;
+        return canViewFacturacion ? <Cotizaciones /> : <Dashboard onNavigate={handleNavigate} currentUser={currentUser} />;
       case 'clientes':
-        return canViewClientes ? <Clientes /> : <Dashboard />;
+        return canViewClientes ? <Clientes /> : <Dashboard onNavigate={handleNavigate} currentUser={currentUser} />;
       case 'proveedores':
-        return canViewProveedores ? <Proveedores /> : <Dashboard />;
+        return canViewProveedores ? <Proveedores /> : <Dashboard onNavigate={handleNavigate} currentUser={currentUser} />;
       case 'compras':
-        return canViewCompras ? <Compras /> : <Dashboard />;
+        return canViewCompras ? <Compras /> : <Dashboard onNavigate={handleNavigate} currentUser={currentUser} />;
       case 'finanzas':
-        return canViewFinanzas ? <Finanzas /> : <Dashboard />;
+        return canViewFinanzas ? <Finanzas /> : <Dashboard onNavigate={handleNavigate} currentUser={currentUser} />;
       case 'contabilidad':
-        return canViewContabilidad ? <Contabilidad /> : <Dashboard />;
+        return canViewContabilidad ? <Contabilidad /> : <Dashboard onNavigate={handleNavigate} currentUser={currentUser} />;
       case 'administracion':
-        return canViewAdmin ? <Administracion /> : <Dashboard />;
+        return canViewAdmin ? <Administracion /> : <Dashboard onNavigate={handleNavigate} currentUser={currentUser} />;
       default:
-        return <Dashboard />;
+        return <Dashboard onNavigate={handleNavigate} currentUser={currentUser} />;
     }
   };
 
@@ -335,8 +335,9 @@ export default function App() {
             >
               <Menu size={22} />
             </button>
-            <div className="mobile-brand">
-              <span className="mobile-brand-title">DATRAH</span>
+            <div className="mobile-brand flex items-center gap-2">
+              <img src="/logo.png" alt="Datrah Core ERP" className="w-8 h-8 rounded-lg object-contain shadow-md" />
+              <span className="mobile-brand-title">Datrah <span className="text-sky-400">Core</span></span>
               <span className="mobile-brand-badge">ERP</span>
             </div>
           </div>

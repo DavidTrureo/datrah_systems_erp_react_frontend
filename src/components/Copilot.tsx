@@ -140,13 +140,13 @@ export function Copilot() {
               setPosition({ x: 0, y: 0 });
               setIsOpen(true);
             }}
-            className="copilot-btn flex-center-gap-8 relative group cursor-pointer"
-            title="Abrir Copilot"
+            className="w-14 h-14 rounded-full flex items-center justify-center bg-gradient-to-br from-blue-600 via-indigo-600 to-cyan-500 border border-white/20 shadow-[0_8px_28px_rgba(56,189,248,0.4)] relative group cursor-pointer active:scale-95 transition-transform"
+            title="Abrir Datrah Copilot"
             aria-label="Abrir Asistente Copilot"
           >
-            <div className="absolute top-0 right-0 bg-danger rounded-full w-3 h-3 animate-ping"></div>
-            <div className="absolute top-0 right-0 bg-danger rounded-full w-3 h-3 border-2 border-primary"></div>
-            <Sparkles size={24} className="text-white group-hover:scale-110 transition-transform" />
+            <span className="absolute -top-0.5 -right-0.5 bg-emerald-400 rounded-full w-3 h-3 animate-ping"></span>
+            <span className="absolute -top-0.5 -right-0.5 bg-emerald-400 rounded-full w-3 h-3 border-2 border-[#090d16]"></span>
+            <Sparkles size={22} className="text-white group-hover:scale-110 transition-transform" />
           </button>
         </div>
       )}
