@@ -345,7 +345,7 @@ ${itemsList ? `*Detalle de Productos:*\n${itemsList}\n\n` : ''}💳 *Método de 
         <div>
           {/* Añadir Producto al Carro */}
           <div className="data-card data-card-padded-mb-24">
-            <div className="flex flex-wrap items-center justify-between gap-8 mb-18">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-4.5">
               <h3 className="m-0 flex items-center gap-2.5 text-base md:text-lg font-bold text-white">
                 <ShoppingCart size={20} className="text-indigo-400 shrink-0" /> 
                 <span>Agregar Producto</span>
@@ -427,8 +427,8 @@ ${itemsList ? `*Detalle de Productos:*\n${itemsList}\n\n` : ''}💳 *Método de 
           </div>
 
           {/* Listado del Carrito */}
-          <div className="data-card p-16 md:p-24">
-            <div className="flex items-center justify-between mb-16">
+          <div className="data-card p-4 md:p-6">
+            <div className="flex items-center justify-between mb-4">
               <h3 className="m-0 text-base md:text-lg font-bold flex items-center gap-2 text-white">
                 <ShoppingCart size={18} className="text-indigo-400" />
                 <span>Detalles de la Compra</span>
@@ -443,16 +443,16 @@ ${itemsList ? `*Detalle de Productos:*\n${itemsList}\n\n` : ''}💳 *Método de 
             {/* Vista Móvil: Tarjetas Táctiles que se adaptan al 100% de la pantalla del celular */}
             <div className="mobile-only-cards block md:hidden">
               {cart.length === 0 ? (
-                <div className="text-center py-20 text-muted bg-white/[0.02] rounded-xl border border-white/5">
+                <div className="text-center py-5 text-muted bg-white/[0.02] rounded-xl border border-white/5">
                   El carro está vacío. Agrega productos arriba.
                 </div>
               ) : (
-                <div className="flex flex-col gap-12">
+                <div className="flex flex-col gap-3">
                   {cart.map((item, index) => {
                     const itemSubtotal = item.cantidad * item.producto.precioVenta - item.descuento;
                     return (
-                      <div key={index} className="p-16 rounded-2xl bg-white/[0.025] border border-white/10 flex flex-col gap-10 shadow-sm hover:border-white/20 transition-all">
-                        <div className="flex justify-between items-start gap-12">
+                      <div key={index} className="p-4 rounded-2xl bg-white/[0.025] border border-white/10 flex flex-col gap-2.5 shadow-sm hover:border-white/20 transition-all">
+                        <div className="flex justify-between items-start gap-3">
                           <div className="flex-1 min-w-0">
                             <div className="font-bold text-white text-base leading-snug truncate">{item.producto.nombre}</div>
                             <div className="text-xs text-muted font-mono mt-1">
@@ -469,12 +469,12 @@ ${itemsList ? `*Detalle de Productos:*\n${itemsList}\n\n` : ''}💳 *Método de 
                           </button>
                         </div>
 
-                        <div className="flex justify-between items-center pt-10 border-t border-white/5">
-                          <div className="flex items-center gap-8 text-sm">
+                        <div className="flex justify-between items-center pt-2.5 border-t border-white/5">
+                          <div className="flex items-center gap-2 text-sm">
                             <span className="text-muted text-xs font-medium">Cant:</span>
-                            <span className="font-bold bg-white/10 px-10 py-3 rounded-lg text-white font-mono text-xs">{item.cantidad}</span>
+                            <span className="font-bold bg-white/10 px-2.5 py-3 rounded-lg text-white font-mono text-xs">{item.cantidad}</span>
                             {item.valorDescuento > 0 && (
-                              <span className="text-xs font-semibold text-danger bg-danger/10 border border-danger/20 px-8 py-2 rounded-md">
+                              <span className="text-xs font-semibold text-danger bg-danger/10 border border-danger/20 px-2 py-2 rounded-md">
                                 -{item.tipoDescuento === 'PORCENTAJE' ? `${item.valorDescuento}%` : `$${item.descuento.toLocaleString('es-CL')}`}
                               </span>
                             )}
@@ -640,7 +640,7 @@ ${itemsList ? `*Detalle de Productos:*\n${itemsList}\n\n` : ''}💳 *Método de 
             )}
 
             {/* Desglose de Dinero */}
-             <div className="flex-col-gap-10 mt-16">
+             <div className="flex-col-gap-10 mt-4">
               <div className="summary-row">
                 <span>Subtotal Neto:</span>
                 <span>${subtotal.toLocaleString('es-CL')}</span>
@@ -667,7 +667,7 @@ ${itemsList ? `*Detalle de Productos:*\n${itemsList}\n\n` : ''}💳 *Método de 
                    <span>{redondeoDiferencia > 0 ? `+$${redondeoDiferencia}` : `-$${Math.abs(redondeoDiferencia)}`}</span>
                  </div>
               )}
-              <div className="summary-row total bg-white/[0.02] p-16 rounded-xl border border-white/5 my-8">
+              <div className="summary-row total bg-white/[0.02] p-4 rounded-xl border border-white/5 my-2">
                 <div className="flex flex-col">
                   <span className="text-xs uppercase tracking-wider text-muted font-bold">Total a Pagar</span>
                   <span className="text-[11px] text-muted">Impuestos y ley de redondeo inc.</span>
@@ -676,7 +676,7 @@ ${itemsList ? `*Detalle de Productos:*\n${itemsList}\n\n` : ''}💳 *Método de 
               </div>
             </div>
 
-             <button type="submit" className="btn btn-primary h-[50px] text-base font-bold shadow-lg shadow-indigo-500/30 w-full mt-8">
+             <button type="submit" className="btn btn-primary h-[50px] text-base font-bold shadow-lg shadow-indigo-500/30 w-full mt-2">
                Emitir Factura ({metodoPago})
              </button>
           </form>
@@ -684,7 +684,7 @@ ${itemsList ? `*Detalle de Productos:*\n${itemsList}\n\n` : ''}💳 *Método de 
       </div>
 
       {/* Historial de Facturas Emitidas */}
-      <div className="data-card mt-32">
+      <div className="data-card mt-8">
         <div className="data-card-header">
           <h2 className="flex-center-gap-8">
             <FileText size={20} className="text-cyan" /> Historial de Facturas Emitidas
@@ -701,17 +701,17 @@ ${itemsList ? `*Detalle de Productos:*\n${itemsList}\n\n` : ''}💳 *Método de 
           </button>
         </div>
         {/* Vista Móvil: Tarjetas de Facturas */}
-        <div className="mobile-only-cards block md:hidden p-16">
+        <div className="mobile-only-cards block md:hidden p-4">
           {loading ? (
-            <div className="text-center py-20 text-muted">Cargando historial...</div>
+            <div className="text-center py-5 text-muted">Cargando historial...</div>
           ) : facturas.length === 0 ? (
-            <div className="text-center py-20 text-muted bg-white/[0.02] rounded-xl border border-white/5">
+            <div className="text-center py-5 text-muted bg-white/[0.02] rounded-xl border border-white/5">
               No hay facturas emitidas aún
             </div>
           ) : (
-            <div className="flex flex-col gap-12">
+            <div className="flex flex-col gap-3">
               {facturas.map((f) => (
-                <div key={f.id} className="p-14 rounded-xl bg-white/[0.03] border border-white/10 flex flex-col gap-8 shadow-sm">
+                <div key={f.id} className="p-3.5 rounded-xl bg-white/[0.03] border border-white/10 flex flex-col gap-2 shadow-sm">
                   <div className="flex justify-between items-center">
                     <span className="font-bold text-white text-base">Factura #{f.numeroFactura}</span>
                     <span className={`badge ${f.estado === 'EMITIDA' ? 'badge-success' : 'badge-danger'}`}>
@@ -726,9 +726,9 @@ ${itemsList ? `*Detalle de Productos:*\n${itemsList}\n\n` : ''}💳 *Método de 
                     <span>{f.metodoPago}</span>
                     <span className="text-base font-bold text-success">${f.total.toLocaleString('es-CL')}</span>
                   </div>
-                  <div className="flex gap-8 pt-8 border-t border-white/5 mt-4">
+                  <div className="flex gap-2 pt-2 border-t border-white/5 mt-4">
                     <button 
-                      className="btn btn-secondary flex-1 py-6 text-xs flex-center-gap-4" 
+                      className="btn btn-secondary flex-1 py-1.5 text-xs flex-center-gap-4" 
                       onClick={async () => {
                         try {
                           await api.descargarFacturaPdf(f.id!);
@@ -740,13 +740,13 @@ ${itemsList ? `*Detalle de Productos:*\n${itemsList}\n\n` : ''}💳 *Método de 
                       <FileText size={14} /> PDF
                     </button>
                     <button 
-                      className="btn btn-secondary flex-1 py-6 text-xs flex-center-gap-4" 
+                      className="btn btn-secondary flex-1 py-1.5 text-xs flex-center-gap-4" 
                       onClick={() => handleOpenPrintModal(f)}
                     >
                       <Printer size={14} /> Ticket
                     </button>
                     <button 
-                      className="btn btn-secondary flex-1 py-6 text-xs flex-center-gap-4 text-emerald-400 border-emerald-500/30 hover:bg-emerald-500/10" 
+                      className="btn btn-secondary flex-1 py-1.5 text-xs flex-center-gap-4 text-emerald-400 border-emerald-500/30 hover:bg-emerald-500/10" 
                       onClick={() => handleShareFacturaWhatsApp(f)}
                       title="Compartir por WhatsApp"
                     >
@@ -754,7 +754,7 @@ ${itemsList ? `*Detalle de Productos:*\n${itemsList}\n\n` : ''}💳 *Método de 
                     </button>
                     {f.estado === 'EMITIDA' && (
                       <button 
-                        className="btn btn-secondary text-danger py-6 px-10 text-xs" 
+                        className="btn btn-secondary text-danger py-1.5 px-2.5 text-xs" 
                         onClick={() => handleAnularFactura(f.id!)} 
                         title="Anular Factura"
                       >
@@ -849,7 +849,7 @@ ${itemsList ? `*Detalle de Productos:*\n${itemsList}\n\n` : ''}💳 *Método de 
       {/* MODAL DE IMPRESIÓN DE TICKET POS (TICKET TÉRMICO 80MM) */}
       {showPrintModal && invoiceToPrint && (
         <div className="modal-overlay print-modal-overlay">
-          <div className="modal-content print-modal-content max-w-md w-full bg-slate-900 border border-white/10 rounded-2xl shadow-2xl overflow-hidden p-6 text-white">
+          <div className="modal-content print-modal-content max-w-md w-full bg-slate-900 border border-white/10 rounded-2xl shadow-2xl overflow-hidden p-1.5 text-white">
             
             {/* Botones de acción superiores (no imprimibles) */}
             <div className="no-print flex items-center justify-between pb-4 mb-4 border-b border-white/10">
@@ -868,7 +868,7 @@ ${itemsList ? `*Detalle de Productos:*\n${itemsList}\n\n` : ''}💳 *Método de 
             </div>
 
             {/* Contenedor del Ticket Imprimible (Diseñado para papel térmico blanco y limpio) */}
-            <div className="ticket-printable-card bg-white text-slate-900 p-6 rounded-xl font-mono text-xs shadow-inner">
+            <div className="ticket-printable-card bg-white text-slate-900 p-1.5 rounded-xl font-mono text-xs shadow-inner">
               {/* Header */}
               <div className="text-center border-b-2 border-dashed border-slate-400 pb-4 mb-4">
                 <h2 className="text-lg font-black tracking-tight text-slate-900 m-0">DATRAH SYSTEMS</h2>

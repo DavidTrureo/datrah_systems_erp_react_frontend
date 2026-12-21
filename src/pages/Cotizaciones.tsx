@@ -256,17 +256,17 @@ Quedamos a su disposición para cualquier consulta o para confirmar su pedido.
 
       <div className="content-body">
         {activeTab === 'nueva' && (
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-24">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
             {/* Buscador de Productos */}
             <div className="lg:col-span-2 space-y-24">
-              <div className="data-card p-24">
-                <h2 className="text-secondary mb-16 text-xl">Buscador</h2>
-                <div className="relative mb-24">
+              <div className="data-card p-6">
+                <h2 className="text-secondary mb-4 text-xl">Buscador</h2>
+                <div className="relative mb-6">
                   <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-secondary pointer-events-none" size={20} />
                   <input
                     type="text"
-                    className="form-control w-full !pl-12 py-12 text-lg"
+                    className="form-control w-full !pl-12 py-3 text-lg"
                     placeholder="Buscar producto por nombre o código..."
                     value={searchQuery}
                     onChange={e => setSearchQuery(e.target.value)}
@@ -274,12 +274,12 @@ Quedamos a su disposición para cualquier consulta o para confirmar su pedido.
                 </div>
 
                 {searchQuery && (
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-16">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {productos
                       .filter(p => p.nombre.toLowerCase().includes(searchQuery.toLowerCase()) || p.codigoBarras?.includes(searchQuery))
                       .slice(0, 10)
                       .map(p => (
-                        <div key={p.id} className="p-16 rounded-xl border border-[rgba(255,255,255,0.05)] bg-[rgba(255,255,255,0.02)] flex justify-between items-center hover:border-primary/50 transition-colors cursor-pointer" onClick={() => addToCart(p)}>
+                        <div key={p.id} className="p-4 rounded-xl border border-[rgba(255,255,255,0.05)] bg-[rgba(255,255,255,0.02)] flex justify-between items-center hover:border-primary/50 transition-colors cursor-pointer" onClick={() => addToCart(p)}>
                           <div>
                             <div className="font-bold">{p.nombre}</div>
                             <div className="text-sm text-secondary">Stock: {p.stockActual}</div>
@@ -293,31 +293,31 @@ Quedamos a su disposición para cualquier consulta o para confirmar su pedido.
                 )}
               </div>
 
-              <div className="data-card p-16 md:p-24">
+              <div className="data-card p-4 md:p-6">
                 {/* Carrito */}
-                <h2 className="text-secondary mb-16 text-xl">Detalle de Cotización</h2>
+                <h2 className="text-secondary mb-4 text-xl">Detalle de Cotización</h2>
 
                 {/* Vista Móvil: Tarjetas de ítems en cotización */}
                 <div className="mobile-only-cards block md:hidden">
                   {cart.length === 0 ? (
-                    <div className="text-center py-16 text-muted text-sm bg-white/[0.02] rounded-xl border border-white/5">
+                    <div className="text-center py-4 text-muted text-sm bg-white/[0.02] rounded-xl border border-white/5">
                       No hay productos en la cotización
                     </div>
                   ) : (
-                    <div className="flex flex-col gap-10">
+                    <div className="flex flex-col gap-2.5">
                       {cart.map((item, index) => {
                         const precio = Number(item.producto.precioVenta);
                         let desc = item.tipoDescuento === 'PESOS' ? Number(item.descuentoUnitario) : (precio * item.cantidad * (Number(item.descuentoUnitario) / 100));
                         const subt = (precio * item.cantidad) - desc;
                         return (
-                          <div key={index} className="p-12 rounded-xl bg-white/[0.03] border border-white/10 flex flex-col gap-8 shadow-sm">
+                          <div key={index} className="p-3 rounded-xl bg-white/[0.03] border border-white/10 flex flex-col gap-2 shadow-sm">
                             <div className="flex justify-between items-start">
                               <span className="font-semibold text-white text-sm leading-snug">{item.producto.nombre}</span>
                               <button onClick={() => removeFromCart(index)} className="btn btn-secondary btn-icon-sm text-danger" title="Eliminar" aria-label="Eliminar">
                                 <Trash2 size={16} />
                               </button>
                             </div>
-                            <div className="flex items-center justify-between gap-8 text-xs pt-4 border-t border-white/5">
+                            <div className="flex items-center justify-between gap-2 text-xs pt-4 border-t border-white/5">
                               <div className="flex items-center gap-4">
                                 <span className="text-muted">Cant:</span>
                                 <input type="number" className="form-control w-16 py-2 px-4 text-center" value={item.cantidad} onChange={e => updateCartItem(index, 'cantidad', Number(e.target.value))} min={1} />
@@ -359,7 +359,7 @@ Quedamos a su disposición para cualquier consulta o para confirmar su pedido.
                             </td>
                             <td>${precio.toLocaleString()}</td>
                             <td>
-                              <div className="flex gap-8 items-center">
+                              <div className="flex gap-2 items-center">
                                 <input type="number" className="form-control w-24" value={item.descuentoUnitario || ''} onChange={e => updateCartItem(index, 'descuentoUnitario', Number(e.target.value))} placeholder="0" />
                                 <div className="w-[80px]">
                                   <CustomSelect
@@ -376,7 +376,7 @@ Quedamos a su disposición para cualquier consulta o para confirmar su pedido.
                             </td>
                             <td className="font-bold">${subt.toLocaleString()}</td>
                             <td>
-                              <button aria-label="Eliminar producto" onClick={() => removeFromCart(index)} className="btn btn-secondary text-danger p-8">
+                              <button aria-label="Eliminar producto" onClick={() => removeFromCart(index)} className="btn btn-secondary text-danger p-2">
                                 <Trash2 size={16} />
                               </button>
                             </td>
@@ -384,7 +384,7 @@ Quedamos a su disposición para cualquier consulta o para confirmar su pedido.
                         );
                       })}
                       {cart.length === 0 && (
-                        <tr><td colSpan={6} className="text-center py-24 text-secondary">No hay productos en la cotización</td></tr>
+                        <tr><td colSpan={6} className="text-center py-6 text-secondary">No hay productos en la cotización</td></tr>
                       )}
                     </tbody>
                   </table>
@@ -393,10 +393,10 @@ Quedamos a su disposición para cualquier consulta o para confirmar su pedido.
             </div>
 
             {/* Sidebar de Pago/Resumen */}
-            <div className="flex flex-col gap-24 h-full">
-              <div className="data-card p-24">
-                <h2 className="text-secondary mb-16 text-xl">Datos del Cliente</h2>
-                <div className="mb-16">
+            <div className="flex flex-col gap-6 h-full">
+              <div className="data-card p-6">
+                <h2 className="text-secondary mb-4 text-xl">Datos del Cliente</h2>
+                <div className="mb-4">
                   <CustomSelect
                     value={clienteSeleccionado !== null ? String(clienteSeleccionado) : ''}
                     onChange={val => setClienteSeleccionado(val ? Number(val) : null)}
@@ -413,22 +413,22 @@ Quedamos a su disposición para cualquier consulta o para confirmar su pedido.
                 <textarea className="form-control" rows={2} placeholder="Notas adicionales..." value={notas} onChange={e => setNotas(e.target.value)}></textarea>
               </div>
 
-              <div className="data-card p-24 flex-1 flex flex-col">
-                <h2 className="text-secondary mb-16 text-xl">Resumen</h2>
-                <div className="flex justify-between mb-12">
+              <div className="data-card p-6 flex-1 flex flex-col">
+                <h2 className="text-secondary mb-4 text-xl">Resumen</h2>
+                <div className="flex justify-between mb-3">
                   <span className="text-secondary">Subtotal</span>
                   <span>${subtotal.toLocaleString()}</span>
                 </div>
-                <div className="flex justify-between mb-12">
+                <div className="flex justify-between mb-3">
                   <span className="text-secondary">Descuento Ítems</span>
                   <span className="text-danger">-${descuentosItems.toLocaleString()}</span>
                 </div>
 
-                <div className="flex justify-between mb-16 items-center">
+                <div className="flex justify-between mb-4 items-center">
                   <span className="text-secondary text-sm">
                     Desc. Global:
                   </span>
-                  <div className="flex items-center gap-8">
+                  <div className="flex items-center gap-2">
                     <input type="number" aria-label="Valor de descuento" className="form-control text-right w-[80px]" value={descuentoGlobalValor} onChange={e => setDescuentoGlobalValor(Number(e.target.value))} />
                     <div className="w-[75px]">
                       <CustomSelect
@@ -443,18 +443,18 @@ Quedamos a su disposición para cualquier consulta o para confirmar su pedido.
                     </div>
                   </div>
                 </div>
-                <div className="flex justify-between mb-16">
+                <div className="flex justify-between mb-4">
                   <span className="text-secondary">IVA (19%)</span>
                   <span>${iva.toLocaleString()}</span>
                 </div>
 
-                <div className="mt-auto pt-24 border-t border-white/10">
-                  <div className="flex justify-between items-center mb-16">
+                <div className="mt-auto pt-6 border-t border-white/10">
+                  <div className="flex justify-between items-center mb-4">
                     <span className="text-xl">TOTAL</span>
                     <span className="text-3xl font-bold font-mono text-primary">${total.toLocaleString()}</span>
                   </div>
                   <button
-                    className="btn btn-primary w-full py-12 flex justify-center gap-8 items-center font-bold text-lg cursor-pointer"
+                    className="btn btn-primary w-full py-3 flex justify-center gap-2 items-center font-bold text-lg cursor-pointer"
                     onClick={handleCrearCotizacion}
                     disabled={isSubmitting}
                   >
@@ -468,8 +468,8 @@ Quedamos a su disposición para cualquier consulta o para confirmar su pedido.
         )}
 
         {activeTab === 'historial' && (
-          <div className="data-card p-24">
-            <div className="flex flex-wrap justify-between items-center gap-12 mb-24">
+          <div className="data-card p-6">
+            <div className="flex flex-wrap justify-between items-center gap-3 mb-6">
               <div className="relative w-64">
                 <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-secondary pointer-events-none" size={18} />
                 <input
@@ -491,9 +491,9 @@ Quedamos a su disposición para cualquier consulta o para confirmar su pedido.
             {/* Vista Móvil: Tarjetas de Cotizaciones */}
             <div className="mobile-only-cards block md:hidden">
               {cotizaciones.length === 0 ? (
-                <div className="text-center py-20 text-muted">No hay cotizaciones emitidas</div>
+                <div className="text-center py-5 text-muted">No hay cotizaciones emitidas</div>
               ) : (
-                <div className="flex flex-col gap-10">
+                <div className="flex flex-col gap-2.5">
                   {cotizaciones
                     .filter(c => c.numeroCotizacion.toLowerCase().includes(filtroCotizacion.toLowerCase()))
                     .map(cot => (
@@ -511,7 +511,7 @@ Quedamos a su disposición para cualquier consulta o para confirmar su pedido.
                           <span className="font-medium">{new Date(cot.fechaEmision).toLocaleDateString()}</span>
                           <span className="text-lg font-black text-success font-mono">${Number(cot.total).toLocaleString('es-CL')}</span>
                         </div>
-                        <div className="flex gap-8 pt-10 border-t border-white/5">
+                        <div className="flex gap-2 pt-2.5 border-t border-white/5">
                           <button className="btn btn-secondary flex-1 h-10 text-xs flex-center-gap-4 cursor-pointer" onClick={() => generarCotizacionPDF(cot)}>
                             <Printer size={15} /> PDF
                           </button>
@@ -561,19 +561,19 @@ Quedamos a su disposición para cualquier consulta o para confirmar su pedido.
                             {cot.estado}
                           </span>
                         </td>
-                        <td className="flex gap-8">
-                          <button className="btn btn-secondary btn-icon-sm p-8 cursor-pointer" title="Exportar PDF" onClick={() => generarCotizacionPDF(cot)}>
+                        <td className="flex gap-2">
+                          <button className="btn btn-secondary btn-icon-sm p-2 cursor-pointer" title="Exportar PDF" onClick={() => generarCotizacionPDF(cot)}>
                             <Printer size={16} />
                           </button>
                           <button 
-                            className="btn bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-400 border border-emerald-500/30 btn-icon-sm p-8 cursor-pointer transition-colors" 
+                            className="btn bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-400 border border-emerald-500/30 btn-icon-sm p-2 cursor-pointer transition-colors" 
                             title="Compartir por WhatsApp" 
                             onClick={() => handleShareWhatsApp(cot)}
                           >
                             <MessageCircle size={16} />
                           </button>
                           {cot.estado === 'PENDIENTE' && (
-                            <button className="btn btn-primary btn-icon-sm p-8 cursor-pointer" title="Convertir a Factura" onClick={() => handleFacturar(cot)}>
+                            <button className="btn btn-primary btn-icon-sm p-2 cursor-pointer" title="Convertir a Factura" onClick={() => handleFacturar(cot)}>
                               <ArrowRight size={16} />
                             </button>
                           )}

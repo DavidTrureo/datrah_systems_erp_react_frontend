@@ -135,7 +135,7 @@ export default function Proveedores() {
           <h1>Directorio de Proveedores</h1>
           <p className="text-muted mt-2">Registra y administra las empresas proveedoras de tu mercancía y servicios.</p>
         </div>
-        <div className="flex gap-8">
+        <div className="flex gap-2">
           <button className="btn btn-secondary flex-center-gap-6 text-emerald-400 hover:text-white" onClick={handleExportExcel} title="Exportar directorio de proveedores a Excel">
             <Download size={16} /> Exportar Excel
           </button>
@@ -146,7 +146,7 @@ export default function Proveedores() {
       </div>
 
       {/* Buscador */}
-      <div className="data-card p-16 mb-24">
+      <div className="data-card p-4 mb-6">
         <div className="relative">
           <Search size={20} className="absolute left-4 top-1/2 -translate-y-1/2 text-white/40 pointer-events-none" />
           <input 
@@ -164,17 +164,17 @@ export default function Proveedores() {
         {/* Vista Móvil: Tarjetas Táctiles adaptadas al teléfono */}
         <div className="mobile-only-cards block md:hidden">
           {loading ? (
-            <div className="text-center py-20 text-muted">Cargando proveedores...</div>
+            <div className="text-center py-5 text-muted">Cargando proveedores...</div>
           ) : filteredProveedores.length === 0 ? (
-            <div className="text-center py-20 text-muted bg-white/[0.02] rounded-xl border border-white/5">
+            <div className="text-center py-5 text-muted bg-white/[0.02] rounded-xl border border-white/5">
               No se encontraron proveedores
             </div>
           ) : (
-            <div className="flex flex-col gap-12">
+            <div className="flex flex-col gap-3">
               {filteredProveedores.map((p) => (
                 <div key={p.id} className="mobile-card-item">
-                  <div className="flex justify-between items-start gap-12">
-                    <div className="flex items-center gap-12 min-w-0">
+                  <div className="flex justify-between items-start gap-3">
+                    <div className="flex items-center gap-3 min-w-0">
                       <div className="w-10 h-10 rounded-xl bg-purple-500/15 border border-purple-500/30 text-purple-400 flex items-center justify-center font-bold text-sm shrink-0">
                         {p.nombre.charAt(0).toUpperCase()}
                       </div>
@@ -183,7 +183,7 @@ export default function Proveedores() {
                         <div className="text-xs text-muted font-mono mt-1">Doc: {p.documentoIdentidad}</div>
                       </div>
                     </div>
-                    <div className="flex gap-8 shrink-0">
+                    <div className="flex gap-2 shrink-0">
                       <button className="btn btn-secondary btn-icon-sm" onClick={() => handleOpenModal(p)} title="Editar" aria-label="Editar">
                         <Edit3 size={15} />
                       </button>
@@ -193,7 +193,7 @@ export default function Proveedores() {
                     </div>
                   </div>
                   {(p.email || p.telefono || p.direccion) && (
-                    <div className="text-xs text-secondary flex flex-col gap-6 pt-10 border-t border-white/5">
+                    <div className="text-xs text-secondary flex flex-col gap-1.5 pt-2.5 border-t border-white/5">
                       {p.email && <div className="truncate">✉️ {p.email}</div>}
                       {p.telefono && <div>📞 {p.telefono}</div>}
                       {p.direccion && <div className="truncate">📍 {p.direccion}</div>}
@@ -237,10 +237,10 @@ export default function Proveedores() {
                     <td>{p.direccion || '-'}</td>
                     <td>
                       <div className="flex items-center gap-2">
-                        <button className="btn btn-secondary btn-icon-sm p-8" onClick={() => handleOpenModal(p)} title="Editar" aria-label="Editar">
+                        <button className="btn btn-secondary btn-icon-sm p-2" onClick={() => handleOpenModal(p)} title="Editar" aria-label="Editar">
                           <Edit3 size={16} />
                         </button>
-                        <button className="btn btn-secondary btn-icon-sm p-8 text-danger" onClick={() => handleDeleteProveedor(p.id!)} title="Eliminar" aria-label="Eliminar">
+                        <button className="btn btn-secondary btn-icon-sm p-2 text-danger" onClick={() => handleDeleteProveedor(p.id!)} title="Eliminar" aria-label="Eliminar">
                           <Trash2 size={16} />
                         </button>
                       </div>
@@ -326,7 +326,7 @@ export default function Proveedores() {
                 />
               </div>
 
-              <div className="flex justify-end gap-16 mt-24">
+              <div className="flex justify-end gap-4 mt-6">
                 <button type="button" className="btn btn-secondary" onClick={() => setShowModal(false)}>Cancelar</button>
                 <button type="submit" className="btn btn-primary">Guardar Proveedor</button>
               </div>

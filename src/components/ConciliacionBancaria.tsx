@@ -531,11 +531,11 @@ export default function ConciliacionBancaria({ cxcList, cxpList, onRefreshFinanz
   }, [movimientos, filtroEstado, busqueda]);
 
   return (
-    <div className="flex flex-col gap-24">
+    <div className="flex flex-col gap-6">
       {/* Barra de Acciones y Banco */}
-      <div className="data-card p-16 md:p-20 bg-gradient-to-r from-white/[0.03] to-white/[0.01] border border-white/10 flex flex-wrap justify-between items-center gap-16">
-        <div className="flex flex-wrap items-center gap-12">
-          <div className="flex items-center gap-8">
+      <div className="data-card p-4 md:p-5 bg-gradient-to-r from-white/[0.03] to-white/[0.01] border border-white/10 flex flex-wrap justify-between items-center gap-4">
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="flex items-center gap-2">
             <Building2 size={20} className="text-primary" />
             <span className="text-sm font-semibold text-white">Banco / Cuenta:</span>
           </div>
@@ -557,7 +557,7 @@ export default function ConciliacionBancaria({ cxcList, cxpList, onRefreshFinanz
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-8">
+        <div className="flex flex-wrap items-center gap-2">
           {/* Input oculto para subir archivo */}
           <input 
             type="file" 
@@ -570,7 +570,7 @@ export default function ConciliacionBancaria({ cxcList, cxpList, onRefreshFinanz
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="btn btn-primary flex items-center gap-6 text-xs md:text-sm py-8 px-14 shadow-lg shadow-indigo-500/20"
+            className="btn btn-primary flex items-center gap-1.5 text-xs md:text-sm py-2 px-3.5 shadow-lg shadow-indigo-500/20"
             title="Importar archivo Excel o CSV descargado desde tu banco"
           >
             <UploadCloud size={16} /> Subir Cartola Excel / CSV
@@ -579,7 +579,7 @@ export default function ConciliacionBancaria({ cxcList, cxpList, onRefreshFinanz
           <button
             type="button"
             onClick={handleCargarCartolaPrueba}
-            className="btn btn-secondary flex items-center gap-6 text-xs md:text-sm py-8 px-12 border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/10"
+            className="btn btn-secondary flex items-center gap-1.5 text-xs md:text-sm py-2 px-3 border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/10"
             title="Cargar 6 movimientos reales simulados para probar la conciliación sin ningún archivo"
           >
             <Sparkles size={16} className="text-emerald-400" /> Cargar Cartola de Prueba
@@ -590,7 +590,7 @@ export default function ConciliacionBancaria({ cxcList, cxpList, onRefreshFinanz
               <button
                 type="button"
                 onClick={handleExportarExcel}
-                className="btn btn-secondary flex items-center gap-6 text-xs md:text-sm py-8 px-12"
+                className="btn btn-secondary flex items-center gap-1.5 text-xs md:text-sm py-2 px-3"
                 title="Exportar cartola con detalle de conciliación"
               >
                 <Download size={15} /> Exportar
@@ -599,7 +599,7 @@ export default function ConciliacionBancaria({ cxcList, cxpList, onRefreshFinanz
               <button
                 type="button"
                 onClick={handleLimpiarCartola}
-                className="btn btn-secondary text-danger py-8 px-10 text-xs"
+                className="btn btn-secondary text-danger py-2 px-2.5 text-xs"
                 title="Limpiar cartola actual"
               >
                 <Trash2 size={16} />
@@ -611,17 +611,17 @@ export default function ConciliacionBancaria({ cxcList, cxpList, onRefreshFinanz
 
       {/* KPI Cards de Conciliación */}
       {movimientos.length > 0 && (
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-16 w-full">
-          <div className="data-card p-16 bg-white/[0.02] border border-white/5 flex flex-col justify-between">
-            <div className="flex justify-between items-center text-xs text-muted mb-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 w-full">
+          <div className="data-card p-4 bg-white/[0.02] border border-white/5 flex flex-col justify-between">
+            <div className="flex justify-between items-center text-xs text-muted mb-1.5">
               <span>Progreso de Conciliación</span>
               <CheckCircle2 size={16} className={stats.pct === 100 ? 'text-success' : 'text-primary'} />
             </div>
-            <div className="flex items-baseline gap-8">
+            <div className="flex items-baseline gap-2">
               <span className="text-2xl font-mono font-bold text-white">{stats.pct}%</span>
               <span className="text-xs text-muted">({stats.conciliados} de {stats.total} movs.)</span>
             </div>
-            <div className="w-full bg-white/10 h-1.5 rounded-full overflow-hidden mt-10">
+            <div className="w-full bg-white/10 h-1.5 rounded-full overflow-hidden mt-2.5">
               <div 
                 className={`h-full transition-all duration-500 ${stats.pct === 100 ? 'bg-success' : 'bg-primary'}`}
                 style={{ width: `${stats.pct}%` }}
@@ -629,46 +629,46 @@ export default function ConciliacionBancaria({ cxcList, cxpList, onRefreshFinanz
             </div>
           </div>
 
-          <div className="data-card p-16 bg-white/[0.02] border border-white/5 flex flex-col justify-between">
-            <div className="flex justify-between items-center text-xs text-muted mb-6">
+          <div className="data-card p-4 bg-white/[0.02] border border-white/5 flex flex-col justify-between">
+            <div className="flex justify-between items-center text-xs text-muted mb-1.5">
               <span>Total Abonos (Ingresos Banco)</span>
               <ArrowDownLeft size={16} className="text-success" />
             </div>
             <div className="text-2xl font-mono font-bold text-success">
               +${stats.totalAbonos.toLocaleString('es-CL')}
             </div>
-            <span className="text-xs text-muted mt-6">Dinero entrante según cartola</span>
+            <span className="text-xs text-muted mt-1.5">Dinero entrante según cartola</span>
           </div>
 
-          <div className="data-card p-16 bg-white/[0.02] border border-white/5 flex flex-col justify-between">
-            <div className="flex justify-between items-center text-xs text-muted mb-6">
+          <div className="data-card p-4 bg-white/[0.02] border border-white/5 flex flex-col justify-between">
+            <div className="flex justify-between items-center text-xs text-muted mb-1.5">
               <span>Total Cargos (Egresos Banco)</span>
               <ArrowUpRight size={16} className="text-danger" />
             </div>
             <div className="text-2xl font-mono font-bold text-danger">
               -${stats.totalCargos.toLocaleString('es-CL')}
             </div>
-            <span className="text-xs text-muted mt-6">Pagos, comisiones y retiros</span>
+            <span className="text-xs text-muted mt-1.5">Pagos, comisiones y retiros</span>
           </div>
 
-          <div className="data-card p-16 bg-white/[0.02] border border-white/5 flex flex-col justify-between">
-            <div className="flex justify-between items-center text-xs text-muted mb-6">
+          <div className="data-card p-4 bg-white/[0.02] border border-white/5 flex flex-col justify-between">
+            <div className="flex justify-between items-center text-xs text-muted mb-1.5">
               <span>Flujo Neto en Cartola</span>
               <CreditCard size={16} className="text-cyan" />
             </div>
             <div className={`text-2xl font-mono font-bold ${stats.saldoNeto >= 0 ? 'text-white' : 'text-warning'}`}>
               ${stats.saldoNeto.toLocaleString('es-CL')}
             </div>
-            <span className="text-xs text-muted mt-6">Abonos menos cargos</span>
+            <span className="text-xs text-muted mt-1.5">Abonos menos cargos</span>
           </div>
         </div>
       )}
 
       {/* Banner de Conciliación Rápida Automática si hay coincidencias exactas */}
       {stats.pendientesMatchExacto > 0 && (
-        <div className="p-16 rounded-xl bg-gradient-to-r from-emerald-500/15 via-teal-500/10 to-transparent border border-emerald-500/30 flex flex-wrap justify-between items-center gap-12 w-full box-border">
-          <div className="flex items-center gap-12 min-w-0 flex-1">
-            <div className="p-8 rounded-lg bg-emerald-500/20 text-emerald-400 shrink-0">
+        <div className="p-4 rounded-xl bg-gradient-to-r from-emerald-500/15 via-teal-500/10 to-transparent border border-emerald-500/30 flex flex-wrap justify-between items-center gap-3 w-full box-border">
+          <div className="flex items-center gap-3 min-w-0 flex-1">
+            <div className="p-2 rounded-lg bg-emerald-500/20 text-emerald-400 shrink-0">
               <Sparkles size={20} />
             </div>
             <div className="min-w-0">
@@ -683,7 +683,7 @@ export default function ConciliacionBancaria({ cxcList, cxpList, onRefreshFinanz
           <button
             type="button"
             onClick={handleConciliarTodasExactas}
-            className="btn btn-primary bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-8 px-16 flex items-center gap-6 shadow-lg shadow-emerald-500/20 shrink-0"
+            className="btn btn-primary bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-2 px-4 flex items-center gap-1.5 shadow-lg shadow-emerald-500/20 shrink-0"
           >
             <CheckCheck size={16} /> Conciliar {stats.pendientesMatchExacto} Automáticamente
           </button>
@@ -692,27 +692,27 @@ export default function ConciliacionBancaria({ cxcList, cxpList, onRefreshFinanz
 
       {/* Estado Vacío si no hay movimientos */}
       {movimientos.length === 0 ? (
-        <div className="data-card p-40 text-center flex flex-col items-center justify-center gap-16 border border-dashed border-white/10">
-          <div className="p-16 rounded-2xl bg-primary/10 text-primary">
+        <div className="data-card p-40 text-center flex flex-col items-center justify-center gap-4 border border-dashed border-white/10">
+          <div className="p-4 rounded-2xl bg-primary/10 text-primary">
             <FileSpreadsheet size={48} />
           </div>
           <div className="max-w-md">
-            <h3 className="text-lg font-bold text-white mb-6">No hay cartola bancaria cargada</h3>
-            <p className="text-sm text-muted mb-20 leading-relaxed">
+            <h3 className="text-lg font-bold text-white mb-1.5">No hay cartola bancaria cargada</h3>
+            <p className="text-sm text-muted mb-5 leading-relaxed">
               Sube la cartola en Excel/CSV de tu banco o prueba el motor de cruce automático con datos simulados ahora mismo sin costo.
             </p>
-            <div className="flex flex-wrap justify-center gap-12">
+            <div className="flex flex-wrap justify-center gap-3">
               <button
                 type="button"
                 onClick={handleCargarCartolaPrueba}
-                className="btn btn-primary flex items-center gap-6 py-10 px-16"
+                className="btn btn-primary flex items-center gap-1.5 py-2.5 px-4"
               >
                 <Sparkles size={16} /> Probar con Cartola de Demostración
               </button>
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="btn btn-secondary flex items-center gap-6 py-10 px-16"
+                className="btn btn-secondary flex items-center gap-1.5 py-2.5 px-4"
               >
                 <UploadCloud size={16} /> Cargar Archivo Excel / CSV
               </button>
@@ -723,35 +723,35 @@ export default function ConciliacionBancaria({ cxcList, cxpList, onRefreshFinanz
         /* Tabla y Tarjetas de Movimientos */
         <div className="data-card overflow-hidden">
           {/* Barra de Filtros y Búsqueda */}
-          <div className="p-16 border-b border-white/5 flex flex-wrap justify-between items-center gap-12">
-            <div className="flex flex-wrap items-center gap-6">
+          <div className="p-4 border-b border-white/5 flex flex-wrap justify-between items-center gap-3">
+            <div className="flex flex-wrap items-center gap-1.5">
               <button 
                 onClick={() => setFiltroEstado('TODOS')}
-                className={`btn btn-sm py-4 px-10 text-xs rounded-lg ${filtroEstado === 'TODOS' ? 'btn-primary' : 'btn-secondary'}`}
+                className={`btn btn-sm py-4 px-2.5 text-xs rounded-lg ${filtroEstado === 'TODOS' ? 'btn-primary' : 'btn-secondary'}`}
               >
                 Todos ({movimientos.length})
               </button>
               <button 
                 onClick={() => setFiltroEstado('PENDIENTES')}
-                className={`btn btn-sm py-4 px-10 text-xs rounded-lg ${filtroEstado === 'PENDIENTES' ? 'btn-primary' : 'btn-secondary'}`}
+                className={`btn btn-sm py-4 px-2.5 text-xs rounded-lg ${filtroEstado === 'PENDIENTES' ? 'btn-primary' : 'btn-secondary'}`}
               >
                 Pendientes ({stats.pendientes})
               </button>
               <button 
                 onClick={() => setFiltroEstado('CONCILIADOS')}
-                className={`btn btn-sm py-4 px-10 text-xs rounded-lg ${filtroEstado === 'CONCILIADOS' ? 'btn-primary' : 'btn-secondary'}`}
+                className={`btn btn-sm py-4 px-2.5 text-xs rounded-lg ${filtroEstado === 'CONCILIADOS' ? 'btn-primary' : 'btn-secondary'}`}
               >
                 Conciliados ({stats.conciliados})
               </button>
               <button 
                 onClick={() => setFiltroEstado('ABONOS')}
-                className={`btn btn-sm py-4 px-10 text-xs rounded-lg ${filtroEstado === 'ABONOS' ? 'btn-primary' : 'btn-secondary'}`}
+                className={`btn btn-sm py-4 px-2.5 text-xs rounded-lg ${filtroEstado === 'ABONOS' ? 'btn-primary' : 'btn-secondary'}`}
               >
                 Abonos (+)
               </button>
               <button 
                 onClick={() => setFiltroEstado('CARGOS')}
-                className={`btn btn-sm py-4 px-10 text-xs rounded-lg ${filtroEstado === 'CARGOS' ? 'btn-primary' : 'btn-secondary'}`}
+                className={`btn btn-sm py-4 px-2.5 text-xs rounded-lg ${filtroEstado === 'CARGOS' ? 'btn-primary' : 'btn-secondary'}`}
               >
                 Cargos (-)
               </button>
@@ -764,14 +764,14 @@ export default function ConciliacionBancaria({ cxcList, cxpList, onRefreshFinanz
                 placeholder="Buscar por glosa o monto..."
                 value={busqueda}
                 onChange={(e) => setBusqueda(e.target.value)}
-                className="form-control !pl-10 text-xs py-6 w-full bg-black/30 border-white/10"
+                className="form-control !pl-10 text-xs py-1.5 w-full bg-black/30 border-white/10"
               />
             </div>
           </div>
 
           {/* Vista Móvil: Tarjetas Táctiles adaptadas */}
-          <div className="mobile-only-cards block md:hidden p-12">
-            <div className="flex flex-col gap-10">
+          <div className="mobile-only-cards block md:hidden p-3">
+            <div className="flex flex-col gap-2.5">
               {movimientosFiltrados.map((mov) => {
                 const match = encontrarCoincidencia(mov);
                 const isConciliado = mov.estado === 'CONCILIADO';
@@ -779,7 +779,7 @@ export default function ConciliacionBancaria({ cxcList, cxpList, onRefreshFinanz
                 return (
                   <div 
                     key={mov.id} 
-                    className={`p-14 rounded-xl border flex flex-col gap-10 transition-all ${
+                    className={`p-3.5 rounded-xl border flex flex-col gap-2.5 transition-all ${
                       isConciliado 
                         ? 'bg-emerald-500/[0.04] border-emerald-500/20' 
                         : match?.confianza === 'EXACTA'
@@ -787,7 +787,7 @@ export default function ConciliacionBancaria({ cxcList, cxpList, onRefreshFinanz
                         : 'bg-white/[0.02] border-white/5'
                     }`}
                   >
-                    <div className="flex justify-between items-start gap-8">
+                    <div className="flex justify-between items-start gap-2">
                       <div>
                         <span className="text-xs text-muted font-mono">{mov.fecha}</span>
                         <div className="font-semibold text-white text-sm mt-1 leading-snug">
@@ -806,20 +806,20 @@ export default function ConciliacionBancaria({ cxcList, cxpList, onRefreshFinanz
 
                     {/* Resultado de Coincidencia */}
                     {isConciliado ? (
-                      <div className="p-8 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-xs text-emerald-400 flex items-center justify-between">
+                      <div className="p-2 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-xs text-emerald-400 flex items-center justify-between">
                         <span className="flex items-center gap-4">
                           <Check size={14} /> Conciliado con {mov.conciliadoCon?.tipo} #{mov.conciliadoCon?.docNumero || ''} ({mov.conciliadoCon?.entidadNombre})
                         </span>
                         <button
                           type="button"
                           onClick={() => handleDeshacerConciliacion(mov.id)}
-                          className="text-xs text-muted hover:text-white underline ml-6"
+                          className="text-xs text-muted hover:text-white underline ml-1.5"
                         >
                           Deshacer
                         </button>
                       </div>
                     ) : match ? (
-                      <div className={`p-8 rounded-lg border text-xs flex flex-col gap-6 ${
+                      <div className={`p-2 rounded-lg border text-xs flex flex-col gap-1.5 ${
                         match.confianza === 'EXACTA' 
                           ? 'bg-indigo-500/10 border-indigo-500/30 text-indigo-300' 
                           : 'bg-amber-500/10 border-amber-500/30 text-amber-300'
@@ -835,21 +835,21 @@ export default function ConciliacionBancaria({ cxcList, cxpList, onRefreshFinanz
                           type="button"
                           disabled={procesandoId === mov.id}
                           onClick={() => handleConciliarMovimiento(mov, match)}
-                          className="btn btn-primary py-6 text-xs flex items-center justify-center gap-4 w-full"
+                          className="btn btn-primary py-1.5 text-xs flex items-center justify-center gap-4 w-full"
                         >
                           {procesandoId === mov.id ? <RefreshCw size={12} className="animate-spin" /> : <Check size={14} />}
                           Conciliar con {match.tipo} #{match.docNumero}
                         </button>
                       </div>
                     ) : (
-                      <div className="flex gap-6 pt-4 border-t border-white/5">
+                      <div className="flex gap-1.5 pt-4 border-t border-white/5">
                         <button
                           type="button"
                           onClick={() => {
                             setModalAsociarMov(mov);
                             setManualDocId('');
                           }}
-                          className="btn btn-secondary flex-1 py-6 text-xs"
+                          className="btn btn-secondary flex-1 py-1.5 text-xs"
                         >
                           Asociar Manualmente
                         </button>
@@ -863,7 +863,7 @@ export default function ConciliacionBancaria({ cxcList, cxpList, onRefreshFinanz
                               montoPendiente: mov.monto,
                               confianza: 'EXACTA'
                             })}
-                            className="btn btn-secondary flex-1 py-6 text-xs text-secondary hover:text-white"
+                            className="btn btn-secondary flex-1 py-1.5 text-xs text-secondary hover:text-white"
                           >
                             Gasto Bancario
                           </button>
@@ -878,7 +878,7 @@ export default function ConciliacionBancaria({ cxcList, cxpList, onRefreshFinanz
 
           {/* Vista Escritorio: Tabla tradicional con touch scroll */}
           <div className="desktop-only-table hidden md:block table-responsive w-full">
-            <div className="px-16 py-8 bg-white/[0.02] border-b border-white/5 flex items-center justify-between text-xs text-muted">
+            <div className="px-4 py-2 bg-white/[0.02] border-b border-white/5 flex items-center justify-between text-xs text-muted">
               <span>Listado de <strong>{movimientosFiltrados.length}</strong> movimientos bancarios</span>
               <span className="text-[11px] text-indigo-400 flex items-center gap-4">
                 <span>↔ Desliza horizontalmente la tabla para ver cruces y acciones</span>
@@ -893,13 +893,13 @@ export default function ConciliacionBancaria({ cxcList, cxpList, onRefreshFinanz
                   <th className="w-32 whitespace-nowrap">Monto Cartola</th>
                   <th className="min-w-[200px]">Cruce / Documento Sugerido</th>
                   <th className="w-28 whitespace-nowrap">Estado</th>
-                  <th className="text-right w-44 whitespace-nowrap pr-24">Acción</th>
+                  <th className="text-right w-44 whitespace-nowrap pr-6">Acción</th>
                 </tr>
               </thead>
               <tbody>
                 {movimientosFiltrados.length === 0 ? (
                   <tr>
-                    <td colSpan={7} className="table-empty-row py-20 text-center text-muted">
+                    <td colSpan={7} className="table-empty-row py-5 text-center text-muted">
                       No se encontraron movimientos con los filtros seleccionados
                     </td>
                   </tr>
@@ -924,13 +924,13 @@ export default function ConciliacionBancaria({ cxcList, cxpList, onRefreshFinanz
                         </td>
                         <td className="min-w-[200px]">
                           {isConciliado ? (
-                            <div className="flex items-center gap-6 text-xs text-emerald-400 font-medium">
+                            <div className="flex items-center gap-1.5 text-xs text-emerald-400 font-medium">
                               <CheckCircle2 size={15} className="shrink-0" />
                               <span className="truncate">{mov.conciliadoCon?.tipo} #{mov.conciliadoCon?.docNumero} ({mov.conciliadoCon?.entidadNombre})</span>
                             </div>
                           ) : match ? (
                             <div className="flex flex-col gap-2">
-                              <div className="flex items-center gap-6 text-xs">
+                              <div className="flex items-center gap-1.5 text-xs">
                                 <span className={`badge shrink-0 ${match.confianza === 'EXACTA' ? 'badge-primary' : 'badge-warning'}`}>
                                   {match.confianza}
                                 </span>
@@ -951,12 +951,12 @@ export default function ConciliacionBancaria({ cxcList, cxpList, onRefreshFinanz
                             {isConciliado ? 'CONCILIADO' : 'PENDIENTE'}
                           </span>
                         </td>
-                        <td className="text-right whitespace-nowrap pr-24">
+                        <td className="text-right whitespace-nowrap pr-6">
                           {isConciliado ? (
                             <button
                               type="button"
                               onClick={() => handleDeshacerConciliacion(mov.id)}
-                              className="btn btn-secondary btn-sm py-4 px-8 text-xs text-muted hover:text-white"
+                              className="btn btn-secondary btn-sm py-4 px-2 text-xs text-muted hover:text-white"
                               title="Deshacer conciliación"
                             >
                               Deshacer
@@ -966,20 +966,20 @@ export default function ConciliacionBancaria({ cxcList, cxpList, onRefreshFinanz
                               type="button"
                               disabled={procesandoId === mov.id}
                               onClick={() => handleConciliarMovimiento(mov, match)}
-                              className="btn btn-primary btn-sm py-6 px-12 text-xs inline-flex items-center gap-4"
+                              className="btn btn-primary btn-sm py-1.5 px-3 text-xs inline-flex items-center gap-4"
                             >
                               {procesandoId === mov.id ? <RefreshCw size={12} className="animate-spin" /> : <Check size={14} />}
                               Conciliar
                             </button>
                           ) : (
-                            <div className="flex justify-end gap-6">
+                            <div className="flex justify-end gap-1.5">
                               <button
                                 type="button"
                                 onClick={() => {
                                   setModalAsociarMov(mov);
                                   setManualDocId('');
                                 }}
-                                className="btn btn-secondary btn-sm py-4 px-8 text-xs"
+                                className="btn btn-secondary btn-sm py-4 px-2 text-xs"
                               >
                                 Asociar
                               </button>
@@ -993,7 +993,7 @@ export default function ConciliacionBancaria({ cxcList, cxpList, onRefreshFinanz
                                     montoPendiente: mov.monto,
                                     confianza: 'EXACTA'
                                   })}
-                                  className="btn btn-secondary btn-sm py-4 px-8 text-xs text-muted hover:text-white"
+                                  className="btn btn-secondary btn-sm py-4 px-2 text-xs text-muted hover:text-white"
                                   title="Marcar como comisión o gasto bancario"
                                 >
                                   Gasto Bancario
@@ -1016,20 +1016,20 @@ export default function ConciliacionBancaria({ cxcList, cxpList, onRefreshFinanz
       {modalAsociarMov && (
         <div className="modal-overlay">
           <div className="modal-content modal-content-md">
-            <div className="flex justify-between items-center mb-16 pb-12 border-b border-white/10">
-              <h3 className="text-base font-bold text-white flex items-center gap-8">
+            <div className="flex justify-between items-center mb-4 pb-3 border-b border-white/10">
+              <h3 className="text-base font-bold text-white flex items-center gap-2">
                 <Layers size={18} className="text-primary" /> Asociar Movimiento Manualmente
               </h3>
               <button 
                 type="button" 
                 onClick={() => setModalAsociarMov(null)}
-                className="btn btn-secondary btn-sm py-2 px-8 text-xs"
+                className="btn btn-secondary btn-sm py-2 px-2 text-xs"
               >
                 ✕
               </button>
             </div>
 
-            <div className="p-12 rounded-xl bg-white/[0.02] border border-white/5 mb-16 flex flex-col gap-6 text-xs">
+            <div className="p-3 rounded-xl bg-white/[0.02] border border-white/5 mb-4 flex flex-col gap-1.5 text-xs">
               <div className="flex justify-between">
                 <span className="text-muted">Glosa Bancaria:</span>
                 <span className="font-semibold text-white">{modalAsociarMov.descripcion}</span>
@@ -1044,8 +1044,8 @@ export default function ConciliacionBancaria({ cxcList, cxpList, onRefreshFinanz
               </div>
             </div>
 
-            <div className="form-group mb-16">
-              <label className="text-xs font-semibold text-secondary mb-6 block">
+            <div className="form-group mb-4">
+              <label className="text-xs font-semibold text-secondary mb-1.5 block">
                 Seleccionar Documento Pendiente del ERP:
               </label>
               <CustomSelect
@@ -1074,11 +1074,11 @@ export default function ConciliacionBancaria({ cxcList, cxpList, onRefreshFinanz
               />
             </div>
 
-            <div className="flex justify-end gap-8 pt-12 border-t border-white/5">
+            <div className="flex justify-end gap-2 pt-3 border-t border-white/5">
               <button
                 type="button"
                 onClick={() => setModalAsociarMov(null)}
-                className="btn btn-secondary text-xs py-8 px-14"
+                className="btn btn-secondary text-xs py-2 px-3.5"
               >
                 Cancelar
               </button>
@@ -1117,7 +1117,7 @@ export default function ConciliacionBancaria({ cxcList, cxpList, onRefreshFinanz
                   }
                   setModalAsociarMov(null);
                 }}
-                className="btn btn-primary text-xs py-8 px-16"
+                className="btn btn-primary text-xs py-2 px-4"
               >
                 Confirmar Conciliación
               </button>

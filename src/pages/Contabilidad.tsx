@@ -170,7 +170,7 @@ export default function Contabilidad() {
   };
 
   if (loading) {
-    return <div className="p-8 text-center text-gray-500">Cargando Módulo Contable...</div>;
+    return <div className="p-2 text-center text-gray-500">Cargando Módulo Contable...</div>;
   }
 
   // --- Sub-vistas ---
@@ -230,59 +230,59 @@ export default function Contabilidad() {
       </div>
 
       {activeTab === 'diario' && (
-        <div className="mt-20">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-24 mb-24">
-            <div className="data-card p-24 bg-gradient-to-br from-[#1e1e2e] to-[#2a2a3c] border border-white/5 relative overflow-hidden group flex flex-col h-full">
+        <div className="mt-5">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+            <div className="data-card p-6 bg-gradient-to-br from-[#1e1e2e] to-[#2a2a3c] border border-white/5 relative overflow-hidden group flex flex-col h-full">
               <div className="absolute -right-4 -top-4 w-24 h-24 bg-primary/20 rounded-full blur-xl group-hover:bg-primary/30 transition-all"></div>
-              <div className="flex justify-between items-start mb-16 relative z-10">
+              <div className="flex justify-between items-start mb-4 relative z-10">
                 <span className="text-muted font-medium uppercase tracking-wider text-xs">Comprobantes</span>
-                <div className="p-8 bg-primary/10 rounded-lg text-primary">
+                <div className="p-2 bg-primary/10 rounded-lg text-primary">
                   <FileText size={20} />
                 </div>
               </div>
               <div className="text-3xl font-mono font-bold text-white relative z-10">
                 {comprobantes.length}
               </div>
-              <div className="text-xs text-muted mt-8 relative z-10">
+              <div className="text-xs text-muted mt-2 relative z-10">
                 Registrados en el diario
               </div>
             </div>
 
-            <div className="data-card p-24 bg-gradient-to-br from-[#1e1e2e] to-[#2a2a3c] border border-white/5 relative overflow-hidden group flex flex-col h-full">
+            <div className="data-card p-6 bg-gradient-to-br from-[#1e1e2e] to-[#2a2a3c] border border-white/5 relative overflow-hidden group flex flex-col h-full">
               <div className="absolute -right-4 -top-4 w-24 h-24 bg-success/20 rounded-full blur-xl group-hover:bg-success/30 transition-all"></div>
-              <div className="flex justify-between items-start mb-16 relative z-10">
+              <div className="flex justify-between items-start mb-4 relative z-10">
                 <span className="text-muted font-medium uppercase tracking-wider text-xs">Total Cargos (Debe)</span>
-                <div className="p-8 bg-success/10 rounded-lg text-success">
+                <div className="p-2 bg-success/10 rounded-lg text-success">
                   <PlusCircle size={20} />
                 </div>
               </div>
               <div className="text-3xl font-mono font-bold text-white relative z-10">
                 ${totalDiarioDebe.toLocaleString('es-CL')}
               </div>
-              <div className="text-xs text-muted mt-8 relative z-10">
+              <div className="text-xs text-muted mt-2 relative z-10">
                 Movimientos de cargo
               </div>
             </div>
 
-            <div className="data-card p-24 bg-gradient-to-br from-[#1e1e2e] to-[#2a2a3c] border border-white/5 relative overflow-hidden group flex flex-col h-full">
+            <div className="data-card p-6 bg-gradient-to-br from-[#1e1e2e] to-[#2a2a3c] border border-white/5 relative overflow-hidden group flex flex-col h-full">
               <div className="absolute -right-4 -top-4 w-24 h-24 bg-danger/20 rounded-full blur-xl group-hover:bg-danger/30 transition-all"></div>
-              <div className="flex justify-between items-start mb-16 relative z-10">
+              <div className="flex justify-between items-start mb-4 relative z-10">
                 <span className="text-muted font-medium uppercase tracking-wider text-xs">Total Abonos (Haber)</span>
-                <div className="p-8 bg-danger/10 rounded-lg text-danger">
+                <div className="p-2 bg-danger/10 rounded-lg text-danger">
                   <ArrowRight size={20} />
                 </div>
               </div>
               <div className="text-3xl font-mono font-bold text-white relative z-10">
                 ${totalDiarioHaber.toLocaleString('es-CL')}
               </div>
-              <div className="text-xs text-muted mt-8 relative z-10">
+              <div className="text-xs text-muted mt-2 relative z-10">
                 Movimientos de abono
               </div>
             </div>
           </div>
 
-          <div className="data-card p-24">
-            <h2 className="mb-16">Libro Diario</h2>
+          <div className="data-card p-6">
+            <h2 className="mb-4">Libro Diario</h2>
             <div className="table-responsive">
               <table className="data-table">
                 <thead>
@@ -298,7 +298,7 @@ export default function Contabilidad() {
                 <tbody>
                   {comprobantes.length === 0 ? (
                     <tr>
-                      <td colSpan={6} className="text-center p-16 text-secondary">
+                      <td colSpan={6} className="text-center p-4 text-secondary">
                         No hay comprobantes contables registrados.
                       </td>
                     </tr>
@@ -321,7 +321,7 @@ export default function Contabilidad() {
                               </>
                             ) : null}
                             <td>
-                              <div className={det.haber! > 0 ? 'pl-24 text-secondary' : 'font-semibold'}>
+                              <div className={det.haber! > 0 ? 'pl-6 text-secondary' : 'font-semibold'}>
                                 {det.cuenta.codigo} - {det.cuenta.nombre}
                               </div>
                               {det.glosaLinea && <div className="text-secondary">{det.glosaLinea}</div>}
@@ -345,8 +345,8 @@ export default function Contabilidad() {
       )}
 
       {activeTab === 'plan' && (
-        <div className="data-card mt-20 p-16 md:p-24">
-          <div className="flex flex-col sm:flex-row gap-12 sm:items-center sm:justify-between mb-16">
+        <div className="data-card mt-5 p-4 md:p-6">
+          <div className="flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between mb-4">
             <h2 className="m-0">Plan de Cuentas (Chile)</h2>
             <div className="relative w-full sm:w-72">
               <Search size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-white/40 pointer-events-none" />
@@ -357,7 +357,7 @@ export default function Contabilidad() {
           <div className="mobile-only-cards block md:hidden">
             {cuentas.map(c => (
               <div key={c.id} className="mobile-card-item">
-                <div className="flex justify-between items-start gap-8">
+                <div className="flex justify-between items-start gap-2">
                   <div>
                     <span className="font-mono text-indigo-400 font-black text-sm">{c.codigo}</span>
                     <div className="font-bold text-white text-base mt-1">{c.nombre}</div>
@@ -371,7 +371,7 @@ export default function Contabilidad() {
                     {c.tipo}
                   </span>
                 </div>
-                <div className="flex justify-between items-center text-xs pt-8 border-t border-white/5 text-muted">
+                <div className="flex justify-between items-center text-xs pt-2 border-t border-white/5 text-muted">
                   <span>Imputable:</span>
                   <span className={`font-semibold ${c.imputable ? 'text-success' : 'text-slate-400'}`}>
                     {c.imputable ? '✓ Sí (Acepta Movimientos)' : '✗ No (Cuenta de Agrupación)'}
@@ -419,14 +419,14 @@ export default function Contabilidad() {
       )}
 
       {activeTab === 'nuevo' && (
-        <div className="mt-20">
+        <div className="mt-5">
           <form onSubmit={handleSaveComprobante}>
-            <div className="data-card p-24 mb-24">
-              <h2 className="mb-20 border-b pb-12 border-gray-800 text-primary flex items-center gap-2">
+            <div className="data-card p-6 mb-6">
+              <h2 className="mb-5 border-b pb-3 border-gray-800 text-primary flex items-center gap-2">
                 <FileText size={20} /> Crear Comprobante Manual
               </h2>
               
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-16">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div className="form-group m-0">
                   <label>Tipo de Comprobante</label>
                   <CustomSelect
@@ -466,12 +466,12 @@ export default function Contabilidad() {
               </div>
             </div>
 
-            <div className="data-card p-16 md:p-24 mb-24">
-              <h3 className="mb-16 text-white font-bold text-base flex items-center gap-2">
+            <div className="data-card p-4 md:p-6 mb-6">
+              <h3 className="mb-4 text-white font-bold text-base flex items-center gap-2">
                 <PlusCircle size={18} className="text-indigo-400" />
                 <span>1. Agregar Línea de Detalle</span>
               </h3>
-              <div className="grid-contabilidad-detalle bg-white/[0.02] p-16 sm:p-20 rounded-2xl border border-white/5">
+              <div className="grid-contabilidad-detalle bg-white/[0.02] p-4 sm:p-5 rounded-2xl border border-white/5">
                 <div className="form-group m-0">
                   <label className="text-xs uppercase font-bold text-muted mb-2 block">Cuenta Contable *</label>
                   <CustomSelect
@@ -509,7 +509,7 @@ export default function Contabilidad() {
                 </div>
               </div>
 
-              <h3 className="mt-24 mb-16 text-secondary">2. Asiento Contable</h3>
+              <h3 className="mt-6 mb-4 text-secondary">2. Asiento Contable</h3>
               <div className="table-responsive">
                 <table className="data-table">
                   <thead>
@@ -535,17 +535,17 @@ export default function Contabilidad() {
                     ))}
                     {nuevoComp.detalles?.length === 0 && (
                       <tr>
-                        <td colSpan={5} className="text-center p-32 text-secondary bg-darker/50 italic">Aún no has agregado líneas al comprobante.</td>
+                        <td colSpan={5} className="text-center p-8 text-secondary bg-darker/50 italic">Aún no has agregado líneas al comprobante.</td>
                       </tr>
                     )}
                   </tbody>
                   <tfoot>
                     <tr className="bg-darker border-t border-gray-700">
-                      <td colSpan={2} className="text-right p-16 font-bold">TOTALES:</td>
-                      <td className={`text-right font-mono p-16 font-bold ${nuevoComp.detalles?.reduce((a,b)=>a+(b.debe||0),0) !== nuevoComp.detalles?.reduce((a,b)=>a+(b.haber||0),0) ? 'text-danger' : 'text-success'}`}>
+                      <td colSpan={2} className="text-right p-4 font-bold">TOTALES:</td>
+                      <td className={`text-right font-mono p-4 font-bold ${nuevoComp.detalles?.reduce((a,b)=>a+(b.debe||0),0) !== nuevoComp.detalles?.reduce((a,b)=>a+(b.haber||0),0) ? 'text-danger' : 'text-success'}`}>
                         ${nuevoComp.detalles?.reduce((a,b)=>a+(b.debe||0),0).toLocaleString('es-CL')}
                       </td>
-                      <td className={`text-right font-mono p-16 font-bold ${nuevoComp.detalles?.reduce((a,b)=>a+(b.debe||0),0) !== nuevoComp.detalles?.reduce((a,b)=>a+(b.haber||0),0) ? 'text-danger' : 'text-success'}`}>
+                      <td className={`text-right font-mono p-4 font-bold ${nuevoComp.detalles?.reduce((a,b)=>a+(b.debe||0),0) !== nuevoComp.detalles?.reduce((a,b)=>a+(b.haber||0),0) ? 'text-danger' : 'text-success'}`}>
                         ${nuevoComp.detalles?.reduce((a,b)=>a+(b.haber||0),0).toLocaleString('es-CL')}
                       </td>
                       <td></td>
@@ -554,7 +554,7 @@ export default function Contabilidad() {
                 </table>
               </div>
               
-              <div className="flex-between mt-24">
+              <div className="flex-between mt-6">
                 <div className="text-sm">
                   {nuevoComp.detalles?.length! > 0 && nuevoComp.detalles?.reduce((a,b)=>a+(b.debe||0),0) === nuevoComp.detalles?.reduce((a,b)=>a+(b.haber||0),0) ? (
                     <span className="badge badge-success">✓ Asiento Cuadrado</span>
@@ -573,8 +573,8 @@ export default function Contabilidad() {
 
 
       {activeTab === 'mayor' && (
-        <div className="mt-20">
-          <div className="data-card p-24 mb-24">
+        <div className="mt-5">
+          <div className="data-card p-6 mb-6">
             <div className="flex-between">
               <h2 className="m-0 flex items-center gap-2 text-primary">
                 <BookOpen size={20} /> Libro Mayor
@@ -601,14 +601,14 @@ export default function Contabilidad() {
 
           {selectedCuentaMayor === '' ? (
             <div className="data-card p-48 text-center text-secondary border-dashed border-2 border-gray-800">
-              <div className="flex justify-center mb-16 opacity-50">
+              <div className="flex justify-center mb-4 opacity-50">
                 <Search size={48} />
               </div>
-              <h3 className="mb-8">Ninguna cuenta seleccionada</h3>
+              <h3 className="mb-2">Ninguna cuenta seleccionada</h3>
               <p>Por favor, utiliza el selector de arriba para elegir una cuenta contable y ver todos sus movimientos históricos.</p>
             </div>
           ) : (
-            <div className="data-card p-24">
+            <div className="data-card p-6">
               <table className="data-table">
                 <thead>
                   <tr className="bg-darker">
@@ -635,7 +635,7 @@ export default function Contabilidad() {
                   ))}
                   {mayor.length === 0 && (
                     <tr>
-                      <td colSpan={6} className="text-center p-32 text-secondary bg-darker/50 italic">Sin movimientos registrados para esta cuenta.</td>
+                      <td colSpan={6} className="text-center p-8 text-secondary bg-darker/50 italic">Sin movimientos registrados para esta cuenta.</td>
                     </tr>
                   )}
                 </tbody>
@@ -646,16 +646,16 @@ export default function Contabilidad() {
       )}
 
       {activeTab === 'balance' && !balance && (
-        <div className="mt-20 p-40 text-center text-secondary">
-          <div className="animate-spin inline-block w-32 h-32 border-4 border-primary border-t-transparent rounded-full mb-16"></div>
+        <div className="mt-5 p-40 text-center text-secondary">
+          <div className="animate-spin inline-block w-32 h-32 border-4 border-primary border-t-transparent rounded-full mb-4"></div>
           <p>Cargando Balance General...</p>
         </div>
       )}
       {activeTab === 'balance' && balance && (
-        <div className="mt-20">
-          <div className="flex justify-end mb-16">
+        <div className="mt-5">
+          <div className="flex justify-end mb-4">
             <button 
-              className="btn btn-primary flex items-center gap-8" 
+              className="btn btn-primary flex items-center gap-2" 
               onClick={() => {
                 const datos = [
                   ...balance.activos.map(c => ['Activo', `${c.codigo} - ${c.nombre}`, `$${c.saldo.toLocaleString('es-CL')}`]),
@@ -668,12 +668,12 @@ export default function Contabilidad() {
               <Printer size={16} /> Exportar a PDF
             </button>
           </div>
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 md:gap-24">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-6">
           <div className="data-card overflow-hidden">
-            <h2 className="text-success m-0 p-16 bg-success/20 border-b border-success/30 flex items-center gap-2">
+            <h2 className="text-success m-0 p-4 bg-success/20 border-b border-success/30 flex items-center gap-2">
               <TrendingUp size={20} /> Activos
             </h2>
-            <div className="p-16 table-responsive">
+            <div className="p-4 table-responsive">
               <table className="data-table">
                 <tbody>
                   {balance.activos.map(c => (
@@ -685,19 +685,19 @@ export default function Contabilidad() {
                 </tbody>
                 <tfoot>
                   <tr className="font-bold text-lg bg-darker/50 border-t-2 border-success/50">
-                    <td className="p-12">TOTAL ACTIVOS</td>
-                    <td className="text-right font-mono text-success p-12">${balance.totalActivos.toLocaleString('es-CL')}</td>
+                    <td className="p-3">TOTAL ACTIVOS</td>
+                    <td className="text-right font-mono text-success p-3">${balance.totalActivos.toLocaleString('es-CL')}</td>
                   </tr>
                 </tfoot>
               </table>
             </div>
           </div>
           <div>
-            <div className="data-card overflow-hidden mb-24">
-              <h2 className="text-danger m-0 p-16 bg-danger/20 border-b border-danger/30 flex items-center gap-2">
+            <div className="data-card overflow-hidden mb-6">
+              <h2 className="text-danger m-0 p-4 bg-danger/20 border-b border-danger/30 flex items-center gap-2">
                 <TrendingDown size={20} /> Pasivos
               </h2>
-              <div className="p-16 table-responsive">
+              <div className="p-4 table-responsive">
                 <table className="data-table">
                   <tbody>
                     {balance.pasivos.map(c => (
@@ -709,8 +709,8 @@ export default function Contabilidad() {
                   </tbody>
                   <tfoot>
                     <tr className="font-bold bg-darker/50 border-t-2 border-danger/50">
-                      <td className="p-12">TOTAL PASIVOS</td>
-                      <td className="text-right font-mono text-danger p-12">${balance.totalPasivos.toLocaleString('es-CL')}</td>
+                      <td className="p-3">TOTAL PASIVOS</td>
+                      <td className="text-right font-mono text-danger p-3">${balance.totalPasivos.toLocaleString('es-CL')}</td>
                     </tr>
                   </tfoot>
                 </table>
@@ -718,10 +718,10 @@ export default function Contabilidad() {
             </div>
             
             <div className="data-card overflow-hidden">
-              <h2 className="text-warning m-0 p-16 bg-warning/20 border-b border-warning/30 flex items-center gap-2">
+              <h2 className="text-warning m-0 p-4 bg-warning/20 border-b border-warning/30 flex items-center gap-2">
                 <BookOpen size={20} /> Patrimonio
               </h2>
-              <div className="p-16 table-responsive">
+              <div className="p-4 table-responsive">
                 <table className="data-table">
                   <tbody>
                     {balance.patrimonio.map(c => (
@@ -733,26 +733,26 @@ export default function Contabilidad() {
                   </tbody>
                   <tfoot>
                     <tr className="font-bold bg-darker/50 border-t-2 border-warning/50">
-                      <td className="p-12">TOTAL PATRIMONIO</td>
-                      <td className="text-right font-mono text-warning p-12">${balance.totalPatrimonio.toLocaleString('es-CL')}</td>
+                      <td className="p-3">TOTAL PATRIMONIO</td>
+                      <td className="text-right font-mono text-warning p-3">${balance.totalPatrimonio.toLocaleString('es-CL')}</td>
                     </tr>
                   </tfoot>
                 </table>
               </div>
             </div>
             
-            <div className={`data-card p-24 mt-24 text-center border-2 shadow-lg relative overflow-hidden ${balance.totalActivos === (balance.totalPasivos + balance.totalPatrimonio) ? 'border-success/50 bg-success/5 shadow-success/20' : 'border-danger/50 bg-danger/5 shadow-danger/20'}`}>
+            <div className={`data-card p-6 mt-6 text-center border-2 shadow-lg relative overflow-hidden ${balance.totalActivos === (balance.totalPasivos + balance.totalPatrimonio) ? 'border-success/50 bg-success/5 shadow-success/20' : 'border-danger/50 bg-danger/5 shadow-danger/20'}`}>
               <div className={`absolute top-0 left-0 w-full h-1 ${balance.totalActivos === (balance.totalPasivos + balance.totalPatrimonio) ? 'bg-success' : 'bg-danger'}`}></div>
-              <h3 className="text-secondary mb-8">Total Pasivo + Patrimonio</h3>
+              <h3 className="text-secondary mb-2">Total Pasivo + Patrimonio</h3>
               <p className={`text-4xl font-mono font-bold ${balance.totalActivos === (balance.totalPasivos + balance.totalPatrimonio) ? 'text-success' : 'text-danger'}`}>
                 ${(balance.totalPasivos + balance.totalPatrimonio).toLocaleString('es-CL')}
               </p>
               
-              <div className="mt-16">
+              <div className="mt-4">
                 {balance.totalActivos === (balance.totalPasivos + balance.totalPatrimonio) ? (
-                  <span className="badge badge-success px-16 py-8 text-sm"><CheckCircle size={16} className="inline mr-4" /> ¡Balance Cuadrado!</span>
+                  <span className="badge badge-success px-4 py-2 text-sm"><CheckCircle size={16} className="inline mr-4" /> ¡Balance Cuadrado!</span>
                 ) : (
-                  <span className="badge badge-danger px-16 py-8 text-sm"><AlertCircle size={16} className="inline mr-4" /> ¡Descuadre en el Balance!</span>
+                  <span className="badge badge-danger px-4 py-2 text-sm"><AlertCircle size={16} className="inline mr-4" /> ¡Descuadre en el Balance!</span>
                 )}
               </div>
             </div>
@@ -762,16 +762,16 @@ export default function Contabilidad() {
       )}
 
       {activeTab === 'resultados' && !resultados && (
-        <div className="mt-20 p-40 text-center text-secondary">
-          <div className="animate-spin inline-block w-32 h-32 border-4 border-primary border-t-transparent rounded-full mb-16"></div>
+        <div className="mt-5 p-40 text-center text-secondary">
+          <div className="animate-spin inline-block w-32 h-32 border-4 border-primary border-t-transparent rounded-full mb-4"></div>
           <p>Cargando Estado de Resultados...</p>
         </div>
       )}
       {activeTab === 'resultados' && resultados && (
-        <div className="mt-20">
-          <div className="flex justify-end mb-16">
+        <div className="mt-5">
+          <div className="flex justify-end mb-4">
             <button 
-              className="btn btn-primary flex items-center gap-8" 
+              className="btn btn-primary flex items-center gap-2" 
               onClick={() => {
                 const datos = [
                   ...resultados.ingresos.map(c => ['Ingresos', `${c.codigo} - ${c.nombre}`, `$${c.saldo.toLocaleString('es-CL')}`]),
@@ -783,12 +783,12 @@ export default function Contabilidad() {
               <Printer size={16} /> Exportar a PDF
             </button>
           </div>
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 md:gap-24 mb-24">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-6 mb-6">
             <div className="data-card overflow-hidden">
-              <h2 className="text-success m-0 p-16 bg-success/20 border-b border-success/30 flex items-center gap-2">
+              <h2 className="text-success m-0 p-4 bg-success/20 border-b border-success/30 flex items-center gap-2">
                 <TrendingUp size={20} /> Ingresos (Ganancias)
               </h2>
-              <div className="p-16 table-responsive">
+              <div className="p-4 table-responsive">
                 <table className="data-table">
                   <tbody>
                     {resultados.ingresos.map(c => (
@@ -803,8 +803,8 @@ export default function Contabilidad() {
                   </tbody>
                   <tfoot>
                     <tr className="font-bold text-lg bg-darker/50 border-t-2 border-success/50">
-                      <td className="p-12">TOTAL INGRESOS</td>
-                      <td className="text-right font-mono text-success p-12">${resultados.totalIngresos.toLocaleString('es-CL')}</td>
+                      <td className="p-3">TOTAL INGRESOS</td>
+                      <td className="text-right font-mono text-success p-3">${resultados.totalIngresos.toLocaleString('es-CL')}</td>
                     </tr>
                   </tfoot>
                 </table>
@@ -812,10 +812,10 @@ export default function Contabilidad() {
             </div>
 
             <div className="data-card overflow-hidden">
-              <h2 className="text-danger m-0 p-16 bg-danger/20 border-b border-danger/30 flex items-center gap-2">
+              <h2 className="text-danger m-0 p-4 bg-danger/20 border-b border-danger/30 flex items-center gap-2">
                 <TrendingDown size={20} /> Egresos (Pérdidas)
               </h2>
-              <div className="p-16 table-responsive">
+              <div className="p-4 table-responsive">
                 <table className="data-table">
                   <tbody>
                     {resultados.egresos.map(c => (
@@ -830,8 +830,8 @@ export default function Contabilidad() {
                   </tbody>
                   <tfoot>
                     <tr className="font-bold text-lg bg-darker/50 border-t-2 border-danger/50">
-                      <td className="p-12">TOTAL EGRESOS</td>
-                      <td className="text-right font-mono text-danger p-12">${resultados.totalEgresos.toLocaleString('es-CL')}</td>
+                      <td className="p-3">TOTAL EGRESOS</td>
+                      <td className="text-right font-mono text-danger p-3">${resultados.totalEgresos.toLocaleString('es-CL')}</td>
                     </tr>
                   </tfoot>
                 </table>
@@ -839,16 +839,16 @@ export default function Contabilidad() {
             </div>
           </div>
 
-          <div className={`data-card p-32 text-center border-2 shadow-lg relative overflow-hidden ${resultados.utilidadNeta >= 0 ? 'border-success/50 bg-success/5 shadow-success/20' : 'border-danger/50 bg-danger/5 shadow-danger/20'}`}>
+          <div className={`data-card p-8 text-center border-2 shadow-lg relative overflow-hidden ${resultados.utilidadNeta >= 0 ? 'border-success/50 bg-success/5 shadow-success/20' : 'border-danger/50 bg-danger/5 shadow-danger/20'}`}>
             <div className={`absolute top-0 left-0 w-full h-2 ${resultados.utilidadNeta >= 0 ? 'bg-success' : 'bg-danger'}`}></div>
-            <h2 className="text-secondary mb-8 text-xl uppercase tracking-wider font-bold">Utilidad Neta del Ejercicio</h2>
-            <div className="flex justify-center items-center gap-16">
+            <h2 className="text-secondary mb-2 text-xl uppercase tracking-wider font-bold">Utilidad Neta del Ejercicio</h2>
+            <div className="flex justify-center items-center gap-4">
               {resultados.utilidadNeta >= 0 ? <TrendingUp size={48} className="text-success opacity-80" /> : <TrendingDown size={48} className="text-danger opacity-80" />}
               <p className={`text-6xl font-mono font-bold ${resultados.utilidadNeta >= 0 ? 'text-success' : 'text-danger'}`}>
                 ${resultados.utilidadNeta.toLocaleString('es-CL')}
               </p>
             </div>
-            <div className="mt-16 text-secondary font-mono">
+            <div className="mt-4 text-secondary font-mono">
               (Ingresos - Egresos)
             </div>
           </div>

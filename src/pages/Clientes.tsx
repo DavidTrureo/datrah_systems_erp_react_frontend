@@ -135,7 +135,7 @@ export default function Clientes() {
           <h1>Directorio de Clientes</h1>
           <p className="text-muted mt-2">Registra y administra los perfiles y datos de contacto de tus clientes.</p>
         </div>
-        <div className="flex gap-8">
+        <div className="flex gap-2">
           <button className="btn btn-secondary flex-center-gap-6 text-emerald-400 hover:text-white" onClick={handleExportExcel} title="Exportar directorio de clientes a Excel">
             <Download size={16} /> Exportar Excel
           </button>
@@ -146,7 +146,7 @@ export default function Clientes() {
       </div>
 
       {/* Buscador */}
-      <div className="data-card p-16 mb-24">
+      <div className="data-card p-4 mb-6">
         <div className="relative">
           <Search size={20} className="absolute left-4 top-1/2 -translate-y-1/2 text-white/40 pointer-events-none" />
           <input 
@@ -164,17 +164,17 @@ export default function Clientes() {
         {/* Vista Móvil: Tarjetas de Clientes adaptadas al teléfono */}
         <div className="mobile-only-cards block md:hidden">
           {loading ? (
-            <div className="text-center py-20 text-muted">Cargando clientes...</div>
+            <div className="text-center py-5 text-muted">Cargando clientes...</div>
           ) : filteredClientes.length === 0 ? (
-            <div className="text-center py-20 text-muted bg-white/[0.02] rounded-xl border border-white/5">
+            <div className="text-center py-5 text-muted bg-white/[0.02] rounded-xl border border-white/5">
               No se encontraron clientes
             </div>
           ) : (
-            <div className="flex flex-col gap-12">
+            <div className="flex flex-col gap-3">
               {filteredClientes.map((c) => (
                 <div key={c.id} className="mobile-card-item">
-                  <div className="flex justify-between items-start gap-12">
-                    <div className="flex items-center gap-12 min-w-0">
+                  <div className="flex justify-between items-start gap-3">
+                    <div className="flex items-center gap-3 min-w-0">
                       <div className="w-10 h-10 rounded-xl bg-indigo-500/15 border border-indigo-500/30 text-indigo-400 flex items-center justify-center font-bold text-sm shrink-0">
                         {c.nombre.charAt(0).toUpperCase()}
                       </div>
@@ -183,7 +183,7 @@ export default function Clientes() {
                         <div className="text-xs text-muted font-mono mt-1">Doc: {c.documentoIdentidad}</div>
                       </div>
                     </div>
-                    <div className="flex gap-8 shrink-0">
+                    <div className="flex gap-2 shrink-0">
                       <button className="btn btn-secondary btn-icon-sm" onClick={() => handleOpenModal(c)} title="Editar" aria-label="Editar">
                         <Edit3 size={15} />
                       </button>
@@ -193,7 +193,7 @@ export default function Clientes() {
                     </div>
                   </div>
                   {(c.email || c.telefono || c.direccion) && (
-                    <div className="text-xs text-secondary flex flex-col gap-6 pt-10 border-t border-white/5">
+                    <div className="text-xs text-secondary flex flex-col gap-1.5 pt-2.5 border-t border-white/5">
                       {c.email && <div className="truncate">✉️ {c.email}</div>}
                       {c.telefono && <div>📞 {c.telefono}</div>}
                       {c.direccion && <div className="truncate">📍 {c.direccion}</div>}
@@ -326,7 +326,7 @@ export default function Clientes() {
                 />
               </div>
 
-              <div className="flex justify-end gap-16 mt-24">
+              <div className="flex justify-end gap-4 mt-6">
                 <button type="button" className="btn btn-secondary" onClick={() => setShowModal(false)}>Cancelar</button>
                 <button type="submit" className="btn btn-primary">Guardar Cliente</button>
               </div>

@@ -124,7 +124,7 @@ export default function Finanzas() {
 
       {/* Tarjetas KPI Financieros */}
       {resumen && (
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-16 md:gap-20 mb-28 w-full">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 md:gap-5 mb-7 w-full">
           <div className="card-stat">
             <div className="card-stat-header">
               <span className="card-stat-label">Ingresos Reales</span>
@@ -225,7 +225,7 @@ export default function Finanzas() {
 
       {/* CONTENIDO DE PESTAÑAS */}
       {activeTab === 'conciliacion' ? (
-        <div className="mt-20">
+        <div className="mt-5">
           <ConciliacionBancaria
             cxcList={cxcList}
             cxpList={cxpList}
@@ -233,11 +233,11 @@ export default function Finanzas() {
           />
         </div>
       ) : (
-        <div className="data-card mt-20 p-24">
+        <div className="data-card mt-5 p-6">
         {activeTab === 'caja' && (
           <div>
-            <h2 className="mb-16 flex-center-gap-8"><TrendingUp size={20} className="text-primary" /> Distribución de Flujo de Caja</h2>
-            <p className="text-secondary mb-20">Este desglose muestra los flujos reales de dinero en efectivo, transferencias y tarjetas (contado directo y abonos de créditos).</p>
+            <h2 className="mb-4 flex-center-gap-8"><TrendingUp size={20} className="text-primary" /> Distribución de Flujo de Caja</h2>
+            <p className="text-secondary mb-5">Este desglose muestra los flujos reales de dinero en efectivo, transferencias y tarjetas (contado directo y abonos de créditos).</p>
             
             <div className="grid-2-cols-gap-16">
               <div className="data-card p-16-mb-20 m-0">
@@ -299,22 +299,22 @@ export default function Finanzas() {
 
         {activeTab === 'cxc' && (
           <div>
-            <h2 className="mb-16 flex-center-gap-8"><Clock size={20} className="text-warning" /> Cuentas por Cobrar (Clientes)</h2>
-            <p className="text-secondary mb-20 text-sm">Controla las facturas y ventas emitidas a crédito. Registra abonos cuando los clientes realicen transferencias o entreguen efectivo.</p>
+            <h2 className="mb-4 flex-center-gap-8"><Clock size={20} className="text-warning" /> Cuentas por Cobrar (Clientes)</h2>
+            <p className="text-secondary mb-5 text-sm">Controla las facturas y ventas emitidas a crédito. Registra abonos cuando los clientes realicen transferencias o entreguen efectivo.</p>
             
             {/* Mobile View: Cards */}
             <div className="mobile-only-cards block md:hidden">
               {cxcList.length === 0 ? (
-                <div className="text-center py-20 text-muted bg-white/[0.02] rounded-xl border border-white/5">
+                <div className="text-center py-5 text-muted bg-white/[0.02] rounded-xl border border-white/5">
                   No hay cuentas por cobrar pendientes.
                 </div>
               ) : (
-                <div className="flex flex-col gap-10">
+                <div className="flex flex-col gap-2.5">
                   {cxcList.map((f) => {
                     const pendiente = f.total - (f.montoPagado || 0);
                     return (
                       <div key={f.id} className="mobile-card-item">
-                        <div className="flex justify-between items-start gap-10">
+                        <div className="flex justify-between items-start gap-2.5">
                           <div>
                             <span className="font-bold text-white text-base font-mono">Factura #{f.numeroFactura}</span>
                             <div className="text-sm font-semibold text-white/90 mt-1">{f.cliente?.nombre || 'Cliente General'}</div>
@@ -325,7 +325,7 @@ export default function Finanzas() {
                           </span>
                         </div>
 
-                        <div className="grid grid-cols-3 gap-8 py-10 px-12 bg-white/[0.03] rounded-xl border border-white/5 text-center text-xs">
+                        <div className="grid grid-cols-3 gap-2 py-2.5 px-3 bg-white/[0.03] rounded-xl border border-white/5 text-center text-xs">
                           <div>
                             <span className="text-muted block text-[10px] uppercase font-bold">Total</span>
                             <span className="font-bold text-white font-mono">${f.total.toLocaleString('es-CL')}</span>
@@ -342,7 +342,7 @@ export default function Finanzas() {
 
                         {pendiente > 0 && (
                           <button 
-                            className="btn btn-primary h-10 text-xs flex items-center justify-center gap-6 w-full font-bold shadow-indigo-500/20"
+                            className="btn btn-primary h-10 text-xs flex items-center justify-center gap-1.5 w-full font-bold shadow-indigo-500/20"
                             onClick={() => handleOpenAbonoModal('cxc', f.id!, f.numeroFactura, f.total, f.montoPagado)}
                           >
                             <PlusCircle size={15} /> Registrar Abono
@@ -413,22 +413,22 @@ export default function Finanzas() {
 
         {activeTab === 'cxp' && (
           <div>
-            <h2 className="mb-16 flex-center-gap-8"><Clock size={20} className="text-warning" /> Cuentas por Pagar (Proveedores)</h2>
-            <p className="text-secondary mb-20 text-sm">Controla las compras de mercadería que has realizado a crédito. Registra tus pagos para llevar al día tus cuentas.</p>
+            <h2 className="mb-4 flex-center-gap-8"><Clock size={20} className="text-warning" /> Cuentas por Pagar (Proveedores)</h2>
+            <p className="text-secondary mb-5 text-sm">Controla las compras de mercadería que has realizado a crédito. Registra tus pagos para llevar al día tus cuentas.</p>
             
             {/* Mobile View: Cards */}
             <div className="mobile-only-cards block md:hidden">
               {cxpList.length === 0 ? (
-                <div className="text-center py-20 text-muted bg-white/[0.02] rounded-xl border border-white/5">
+                <div className="text-center py-5 text-muted bg-white/[0.02] rounded-xl border border-white/5">
                   No hay cuentas por pagar pendientes.
                 </div>
               ) : (
-                <div className="flex flex-col gap-10">
+                <div className="flex flex-col gap-2.5">
                   {cxpList.map((c) => {
                     const pendiente = c.total - (c.montoPagado || 0);
                     return (
                       <div key={c.id} className="mobile-card-item">
-                        <div className="flex justify-between items-start gap-10">
+                        <div className="flex justify-between items-start gap-2.5">
                           <div>
                             <span className="font-bold text-white text-base font-mono">Orden #{c.numeroDocumento}</span>
                             <div className="text-sm font-semibold text-white/90 mt-1">{c.proveedor?.nombre || 'Proveedor General'}</div>
@@ -439,7 +439,7 @@ export default function Finanzas() {
                           </span>
                         </div>
 
-                        <div className="grid grid-cols-3 gap-8 py-10 px-12 bg-white/[0.03] rounded-xl border border-white/5 text-center text-xs">
+                        <div className="grid grid-cols-3 gap-2 py-2.5 px-3 bg-white/[0.03] rounded-xl border border-white/5 text-center text-xs">
                           <div>
                             <span className="text-muted block text-[10px] uppercase font-bold">Total</span>
                             <span className="font-bold text-white font-mono">${c.total.toLocaleString('es-CL')}</span>
@@ -456,7 +456,7 @@ export default function Finanzas() {
 
                         {pendiente > 0 && (
                           <button 
-                            className="btn btn-primary h-10 text-xs flex items-center justify-center gap-6 w-full font-bold shadow-indigo-500/20"
+                            className="btn btn-primary h-10 text-xs flex items-center justify-center gap-1.5 w-full font-bold shadow-indigo-500/20"
                             onClick={() => handleOpenAbonoModal('cxp', c.id!, c.numeroDocumento, c.total, c.montoPagado)}
                           >
                             <PlusCircle size={15} /> Registrar Pago
@@ -527,8 +527,8 @@ export default function Finanzas() {
 
         {activeTab === 'historial' && (
           <div>
-            <h2 className="mb-16 flex-center-gap-8"><FileText size={20} className="text-cyan" /> Libro Auxiliar de Caja</h2>
-            <p className="text-secondary mb-20">Línea de tiempo histórica unificada que detalla todos los flujos monetarios reales que han entrado o salido del sistema.</p>
+            <h2 className="mb-4 flex-center-gap-8"><FileText size={20} className="text-cyan" /> Libro Auxiliar de Caja</h2>
+            <p className="text-secondary mb-5">Línea de tiempo histórica unificada que detalla todos los flujos monetarios reales que han entrado o salido del sistema.</p>
             
             <div className="table-responsive">
               <table className="data-table">
@@ -584,7 +584,7 @@ export default function Finanzas() {
       {showAbonoModal && abonoTarget && (
         <div className="modal-overlay">
           <div className="modal-content modal-content-md">
-            <div className="flex-between-center mb-20">
+            <div className="flex-between-center mb-5">
               <h2>Registrar Pago / Abono</h2>
               <button className="btn btn-secondary" onClick={() => setShowAbonoModal(false)}>Cerrar</button>
             </div>
@@ -636,7 +636,7 @@ export default function Finanzas() {
                 />
               </div>
 
-              <div className="flex justify-end gap-16 mt-24">
+              <div className="flex justify-end gap-4 mt-6">
                 <button type="button" className="btn btn-secondary" onClick={() => setShowAbonoModal(false)}>Cancelar</button>
                 <button type="submit" className="btn btn-primary">Registrar Movimiento</button>
               </div>

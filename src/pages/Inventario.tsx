@@ -314,7 +314,7 @@ export default function Inventario() {
       </div>
 
       {/* Buscador */}
-      <div className="data-card p-16 mb-24">
+      <div className="data-card p-4 mb-6">
         <div className="relative">
           <Search size={20} className="absolute left-4 top-1/2 -translate-y-1/2 text-white/40 pointer-events-none" />
           <input 
@@ -332,18 +332,18 @@ export default function Inventario() {
         {/* Vista Móvil: Tarjetas de Producto Táctiles adaptadas al teléfono */}
         <div className="mobile-only-cards block md:hidden">
           {loading ? (
-            <div className="text-center py-20 text-muted">Cargando catálogo...</div>
+            <div className="text-center py-5 text-muted">Cargando catálogo...</div>
           ) : filteredProducts.length === 0 ? (
-            <div className="text-center py-20 text-muted bg-white/[0.02] rounded-xl border border-white/5">
+            <div className="text-center py-5 text-muted bg-white/[0.02] rounded-xl border border-white/5">
               No se encontraron productos
             </div>
           ) : (
-            <div className="flex flex-col gap-12">
+            <div className="flex flex-col gap-3">
               {filteredProducts.map((p) => {
                 const isLow = Number(p.stockActual) <= Number(p.stockMinimo);
                 return (
                   <div key={p.id} className={`mobile-card-item ${isLow ? '!border-danger/40 !bg-danger/[0.04]' : ''}`}>
-                    <div className="flex justify-between items-start gap-10">
+                    <div className="flex justify-between items-start gap-2.5">
                       <div className="flex-1 min-w-0">
                         <div className="font-bold text-white text-base leading-snug">{p.nombre}</div>
                         <div className="text-xs text-muted font-mono mt-1">
@@ -351,21 +351,21 @@ export default function Inventario() {
                         </div>
                       </div>
                       <div className="text-right shrink-0">
-                        <div className={`text-xs font-black px-10 py-2 rounded-lg font-mono ${isLow ? 'bg-danger/20 text-danger border border-danger/30' : 'bg-success/20 text-success border border-success/30'}`}>
+                        <div className={`text-xs font-black px-2.5 py-2 rounded-lg font-mono ${isLow ? 'bg-danger/20 text-danger border border-danger/30' : 'bg-success/20 text-success border border-success/30'}`}>
                           Stock: {p.stockActual}
                         </div>
                         {isLow && <span className="text-[10px] text-danger font-bold block mt-1">Mín: {p.stockMinimo}</span>}
                       </div>
                     </div>
 
-                    <div className="flex justify-between items-center text-xs py-8 px-12 bg-white/[0.03] rounded-xl border border-white/5">
+                    <div className="flex justify-between items-center text-xs py-2 px-3 bg-white/[0.03] rounded-xl border border-white/5">
                       <span>Venta: <strong className="text-white text-sm font-mono font-bold">${p.precioVenta.toLocaleString('es-CL')}</strong></span>
                       <span className="text-muted font-mono">Costo: ${p.precioCompra.toLocaleString('es-CL')}</span>
                     </div>
 
                     {/* Botones de acción táctiles para móviles */}
-                    <div className="flex flex-col gap-8 pt-4 border-t border-white/5">
-                      <div className="flex gap-8">
+                    <div className="flex flex-col gap-2 pt-4 border-t border-white/5">
+                      <div className="flex gap-2">
                         <button className="btn btn-secondary flex-1 h-9 text-xs flex-center-gap-4 font-semibold" onClick={() => handleOpenStockModal(p, 'ENTRADA')}>
                           <ArrowUp size={14} className="text-success" /> Entrada
                         </button>
@@ -376,14 +376,14 @@ export default function Inventario() {
                           <Settings2 size={14} className="text-warning" /> Ajustar
                         </button>
                       </div>
-                      <div className="flex gap-8">
+                      <div className="flex gap-2">
                         <button className="btn btn-secondary flex-1 h-9 text-xs flex-center-gap-4" onClick={() => handleOpenKardex(p)}>
                           <History size={14} /> Kardex
                         </button>
                         <button className="btn btn-secondary flex-1 h-9 text-xs flex-center-gap-4" onClick={() => handleOpenProductModal(p)}>
                           <Edit3 size={14} /> Editar
                         </button>
-                        <button className="btn btn-secondary text-danger h-9 px-12 text-xs hover:bg-danger/10 hover:border-danger/30" onClick={() => handleDeleteProduct(p.id!)} title="Eliminar producto">
+                        <button className="btn btn-secondary text-danger h-9 px-3 text-xs hover:bg-danger/10 hover:border-danger/30" onClick={() => handleDeleteProduct(p.id!)} title="Eliminar producto">
                           <Trash2 size={14} />
                         </button>
                       </div>
@@ -472,7 +472,7 @@ export default function Inventario() {
         <div className="modal-overlay">
           <div className="modal-content">
             <h2>{selectedProduct ? 'Editar Producto' : 'Nuevo Producto'}</h2>
-            <form onSubmit={handleSaveProduct} className="mt-20">
+            <form onSubmit={handleSaveProduct} className="mt-5">
               <div className="form-group">
                 <label htmlFor="prod-nombre-input">Nombre del Producto *</label>
                 <input 
@@ -571,7 +571,7 @@ export default function Inventario() {
                 />
               </div>
 
-              <div className="flex justify-end gap-16 mt-24">
+              <div className="flex justify-end gap-4 mt-6">
                 <button type="button" className="btn btn-secondary" onClick={() => setShowProductModal(false)}>Cancelar</button>
                 <button type="submit" className="btn btn-primary">Guardar Producto</button>
               </div>
@@ -628,7 +628,7 @@ export default function Inventario() {
                 />
               </div>
 
-              <div className="flex justify-end gap-16 mt-24">
+              <div className="flex justify-end gap-4 mt-6">
                 <button type="button" className="btn btn-secondary" onClick={() => setShowStockModal(false)}>Cancelar</button>
                 <button type="submit" className="btn btn-primary">Registrar Movimiento</button>
               </div>
@@ -641,7 +641,7 @@ export default function Inventario() {
       {showKardexModal && selectedProduct && (
         <div className="modal-overlay">
           <div className="modal-content modal-content-lg">
-            <div className="flex-between-center mb-20">
+            <div className="flex-between-center mb-5">
               <h2>Historial de Movimientos (Kardex): {selectedProduct.nombre}</h2>
               <button className="btn btn-secondary" onClick={() => setShowKardexModal(false)}>Cerrar</button>
             </div>
@@ -690,7 +690,7 @@ export default function Inventario() {
       {showCategoryModal && (
         <div className="modal-overlay">
           <div className="modal-content modal-content-md">
-            <div className="flex-between-center mb-20">
+            <div className="flex-between-center mb-5">
               <h2>Gestionar Categorías / Tipos</h2>
               <button className="btn btn-secondary" onClick={() => setShowCategoryModal(false)}>Cerrar</button>
             </div>
@@ -721,7 +721,7 @@ export default function Inventario() {
                   placeholder="Breve descripción..."
                 />
               </div>
-              <button type="submit" className="btn btn-primary mt-8">
+              <button type="submit" className="btn btn-primary mt-2">
                 Crear Categoría
               </button>
             </form>

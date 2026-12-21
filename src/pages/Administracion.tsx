@@ -156,7 +156,7 @@ const Administracion: React.FC = () => {
       </div>
 
       {activeTab === 'usuarios' && (
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-24">
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-6">
           {/* Formulario de Usuario */}
           <div className="data-card">
             <div className="data-card-header">
@@ -164,7 +164,7 @@ const Administracion: React.FC = () => {
                 {editingUsuario ? 'Editar Usuario' : 'Nuevo Usuario'}
               </h2>
             </div>
-            <div className="p-16 md:p-24">
+            <div className="p-4 md:p-6">
               <form onSubmit={handleSubmitUsuario}>
                 <div className="form-group">
                   <label>Username *</label>
@@ -188,7 +188,7 @@ const Administracion: React.FC = () => {
                     placeholder="Ej: John"
                   />
                 </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-16">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="form-group">
                     <label>Apellido Paterno</label>
                     <input type="text" placeholder="Apellido Paterno" title="Apellido Paterno" value={apellidoPaterno}
@@ -237,7 +237,7 @@ const Administracion: React.FC = () => {
                   />
                 </div>
                 {editingUsuario && (
-                  <div className="form-group flex items-center gap-12">
+                  <div className="form-group flex items-center gap-3">
                     <input
                       type="checkbox"
                       id="activo"
@@ -249,7 +249,7 @@ const Administracion: React.FC = () => {
                     </label>
                   </div>
                 )}
-                <div className="flex justify-end gap-16 mt-24">
+                <div className="flex justify-end gap-4 mt-6">
                   {editingUsuario && (
                     <button
                       type="button"
@@ -278,21 +278,21 @@ const Administracion: React.FC = () => {
             {/* Vista Móvil: Tarjetas Táctiles */}
             <div className="mobile-only-cards block md:hidden">
               {loadingUsuarios ? (
-                <div className="text-center py-20 text-muted">Cargando usuarios...</div>
+                <div className="text-center py-5 text-muted">Cargando usuarios...</div>
               ) : usuarios.length === 0 ? (
-                <div className="text-center py-20 text-muted bg-white/[0.02] rounded-xl border border-white/5">
+                <div className="text-center py-5 text-muted bg-white/[0.02] rounded-xl border border-white/5">
                   No hay usuarios registrados
                 </div>
               ) : (
-                <div className="flex flex-col gap-12">
+                <div className="flex flex-col gap-3">
                   {usuarios.map(u => (
                     <div key={u.id} className="mobile-card-item">
-                      <div className="flex justify-between items-start gap-12">
+                      <div className="flex justify-between items-start gap-3">
                         <div className="min-w-0">
                           <div className="font-bold text-white text-base truncate">{u.nombre}</div>
                           <div className="text-xs text-muted font-mono mt-1">@{u.username} {u.rut && `• ${u.rut}`}</div>
                         </div>
-                        <div className="flex gap-8 shrink-0">
+                        <div className="flex gap-2 shrink-0">
                           <button
                             onClick={() => handleEditUsuario(u)}
                             className="btn btn-secondary btn-icon-sm"
@@ -309,7 +309,7 @@ const Administracion: React.FC = () => {
                           </button>
                         </div>
                       </div>
-                      <div className="flex items-center gap-8 pt-8 border-t border-white/5">
+                      <div className="flex items-center gap-2 pt-2 border-t border-white/5">
                         <span className={`badge ${u.rol === 'ADMIN' ? 'badge-warning' : 'badge-success'}`}>
                           {u.rol}
                         </span>
@@ -326,7 +326,7 @@ const Administracion: React.FC = () => {
             {/* Vista Escritorio: Tabla tradicional */}
             <div className="desktop-only-table hidden md:block table-responsive">
               {loadingUsuarios ? (
-                <div className="p-16">Cargando usuarios...</div>
+                <div className="p-4">Cargando usuarios...</div>
               ) : (
                 <table className="data-table">
                   <thead>
@@ -353,17 +353,17 @@ const Administracion: React.FC = () => {
                             {u.activo ? 'Activo' : 'Inactivo'}
                           </span>
                         </td>
-                        <td className="flex items-center gap-8">
+                        <td className="flex items-center gap-2">
                           <button
                             onClick={() => handleEditUsuario(u)}
-                            className="btn btn-secondary btn-icon-sm p-8"
+                            className="btn btn-secondary btn-icon-sm p-2"
                             title="Editar Usuario"
                           >
                             <Edit2 size={16} className="text-primary" />
                           </button>
                           <button
                             onClick={() => toggleUsuarioActivo(u)}
-                            className="btn btn-secondary btn-icon-sm p-8"
+                            className="btn btn-secondary btn-icon-sm p-2"
                             title={u.activo ? 'Desactivar Usuario' : 'Activar Usuario'}
                           >
                             {u.activo ? <UserX size={16} className="text-danger" /> : <UserCheck size={16} className="text-success" />}
