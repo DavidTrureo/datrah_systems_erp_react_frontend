@@ -70,9 +70,11 @@ Disponible en `http://localhost:5173`.
 
 ---
 
-## Despliegue Web (Firebase Hosting)
+## Despliegue Web (Firebase Hosting) y Seguridad
 
-La configuración de SPA rewrites está definida en `firebase.json` apuntando a `dist/`:
+La configuración de SPA rewrites y cabeceras de seguridad HTTP está definida en `firebase.json` apuntando a `dist/`:
+- **Cabeceras de Seguridad**: `Content-Security-Policy` (CSP), `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Strict-Transport-Security` (HSTS) y `Permissions-Policy`.
+- **Resiliencia del Cliente HTTP (`src/api.ts`)**: Timeout automático de 25 segundos por solicitud (`AbortController`) y manejo de respuestas `429 Too Many Requests` ante límites de tráfico del backend.
 
 ```bash
 npm run build

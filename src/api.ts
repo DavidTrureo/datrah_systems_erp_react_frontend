@@ -177,6 +177,8 @@ export interface LogActividad {
   fecha: string;
 }
 
+const REQUEST_TIMEOUT_MS = 25_000;
+
 async function request<T>(path: string, options?: RequestInit): Promise<T> {
   const headers: Record<string, string> = {
     'Content-Type': 'application/json',
@@ -194,21 +196,38 @@ async function request<T>(path: string, options?: RequestInit): Promise<T> {
     console.error('Error reading currentUser from localStorage', e);
   }
 
-  const response = await fetch(`${API_BASE_URL}${path}`, {
-    headers: {
-      ...headers,
-      ...(options?.headers || {}),
-    },
-    ...options,
-  });
+  const controller = new AbortController();
+  const timeoutId = window.setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+
+  let response: Response;
+  try {
+    response = await fetch(`${API_BASE_URL}${path}`, {
+      headers: {
+        ...headers,
+        ...(options?.headers || {}),
+      },
+      signal: options?.signal ?? controller.signal,
+      ...options,
+    });
+  } catch (err) {
+    if ((err as Error).name === 'AbortError') {
+      throw new Error('La solicitud tardó demasiado tiempo. Verifica tu conexión e intenta nuevamente.');
+    }
+    throw err;
+  } finally {
+    window.clearTimeout(timeoutId);
+  }
 
   if (!response.ok) {
-    if ((response.status === 401 || response.status === 403) && !path.startsWith('/auth/login')) {
+    if (response.status === 401 && !path.startsWith('/auth/login')) {
       localStorage.removeItem('currentUser');
       window.dispatchEvent(new CustomEvent('datrah-session-expired'));
     }
     const errData = await response.json().catch(() => ({}));
-    throw new Error(errData.message || `Error calling ${path}: ${response.statusText}`);
+    if (response.status === 429) {
+      throw new Error(errData.error || errData.message || 'Demasiadas solicitudes. Espera un momento antes de reintentar.');
+    }
+    throw new Error(errData.message || errData.error || `Error calling ${path}: ${response.statusText}`);
   }
 
   if (response.status === 204) {
