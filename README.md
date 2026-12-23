@@ -8,14 +8,15 @@ Interfaz de usuario moderna de **Datrah Systems ERP (Facturación ERP)**, orient
 
 - **React 19** (`19.2.x`) con **Code Splitting (`React.lazy` + `Suspense`)**
 - **TypeScript 6** y **Vite 8**
-- **Tailwind CSS v4** (Dark Theme / Obsidian Glassmorphism con `@theme`)
+- **Tailwind CSS v4** (`@tailwindcss/vite`, `@tailwindcss/postcss`, **PostCSS** y **Autoprefixer**) — Dark Theme / Obsidian Glassmorphism con `@theme`
 - **React Router 7**
 - **Recharts 3** (gráficos de ventas y analítica)
 - **Lucide React** (iconografía)
 - **jsPDF 4 + jspdf-autotable 5** (generación de cotizaciones, tickets y reportes PDF)
 - **SheetJS (`xlsx`)** (exportación e importación de planillas Excel/CSV)
 - **html5-qrcode** (escaneo de códigos de barras y QR con cámara)
-- **Capacitor 8** (`@capacitor/android`, `@capacitor/ios`, `CapacitorHttp`)
+- **Capacitor 8** (`@capacitor/core`, `@capacitor/android`, `@capacitor/ios`, `@capacitor/push-notifications`, `CapacitorHttp`)
+- **Firebase Hosting** (despliegue web SPA con cabeceras de seguridad HTTP) y **Firebase Cloud Messaging (FCM)** (notificaciones push)
 - **Oxlint** (análisis estático rápido)
 
 ---
