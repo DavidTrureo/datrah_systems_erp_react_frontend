@@ -423,6 +423,29 @@ export const api = {
   // MCP (Model Context Protocol)
   getMcpInfo: () => request<{ protocol: string; serverName: string; version: string; endpoint: string }>('/mcp/info'),
 
+  // Remuneraciones / Nómina (Sueldos y Liquidaciones)
+  getTrabajadores: () => request<Trabajador[]>('/remuneraciones/trabajadores'),
+  crearTrabajador: (t: Partial<Trabajador>) => request<Trabajador>('/remuneraciones/trabajadores', { method: 'POST', body: JSON.stringify(t) }),
+  actualizarTrabajador: (id: number, t: Partial<Trabajador>) => request<Trabajador>(`/remuneraciones/trabajadores/${id}`, { method: 'PUT', body: JSON.stringify(t) }),
+  desactivarTrabajador: (id: number) => request<void>(`/remuneraciones/trabajadores/${id}`, { method: 'DELETE' }),
+  getLiquidaciones: (periodo?: string) => request<LiquidacionSueldo[]>(`/remuneraciones/liquidaciones${periodo ? `?periodo=${periodo}` : ''}`),
+  generarLiquidacion: (data: { trabajadorId: number; periodo: string; diasTrabajados: number; horasExtra?: number; bonos?: number; otrosDescuentos?: number }) =>
+    request<LiquidacionSueldo>('/remuneraciones/liquidaciones', { method: 'POST', body: JSON.stringify(data) }),
+  aprobarLiquidacion: (id: number) => request<LiquidacionSueldo>(`/remuneraciones/liquidaciones/${id}/aprobar`, { method: 'POST' }),
+  pagarLiquidacion: (id: number) => request<LiquidacionSueldo>(`/remuneraciones/liquidaciones/${id}/pagar`, { method: 'POST' }),
+  centralizarLiquidacion: (id: number) => request<LiquidacionSueldo>(`/remuneraciones/liquidaciones/${id}/centralizar`, { method: 'POST' }),
+  eliminarLiquidacion: (id: number) => request<void>(`/remuneraciones/liquidaciones/${id}`, { method: 'DELETE' }),
+  descargarLreCsv: async (periodo?: string) => {
+    const currentUserRaw = localStorage.getItem('currentUser');
+    const token = currentUserRaw ? JSON.parse(currentUserRaw).token : null;
+    const res = await fetch(`${API_BASE_URL}/remuneraciones/lre${periodo ? `?periodo=${periodo}` : ''}`, {
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
+    });
+    if (!res.ok) throw new Error('Error al descargar LRE');
+    const blob = await res.blob();
+    await downloadOrShareBlob(blob, `LRE_${periodo || 'completo'}.csv`);
+  },
+
   // Contabilidad (ERP)
   getCuentasContables: () => request<CuentaContable[]>('/contabilidad/cuentas'),
   crearCuentaContable: (cuenta: CuentaContable) => request<CuentaContable>('/contabilidad/cuentas', { method: 'POST', body: JSON.stringify(cuenta) }),
@@ -559,4 +582,50 @@ export interface ReglaConciliacion {
   categoriaDestino: string;
   prioridad: number;
   activo: boolean;
+}
+
+export interface Trabajador {
+  id: number;
+  rut: string;
+  nombre: string;
+  apellidoPaterno: string;
+  apellidoMaterno?: string;
+  cargo: string;
+  fechaIngreso: string;
+  tipoContrato: 'INDEFINIDO' | 'PLAZO_FIJO' | 'HONORARIOS';
+  sueldoBase: number;
+  gratificacionLegal: boolean;
+  afp: string;
+  tasaAfp: number;
+  salud: string;
+  porcentajeSalud: number;
+  colacion: number;
+  movilizacion: number;
+  activo: boolean;
+}
+
+export interface LiquidacionSueldo {
+  id: number;
+  trabajador: Trabajador;
+  periodo: string;
+  diasTrabajados: number;
+  sueldoBaseCalculado: number;
+  gratificacion: number;
+  horasExtra: number;
+  bonos: number;
+  totalImponible: number;
+  colacion: number;
+  movilizacion: number;
+  totalHaberes: number;
+  descuentoAfp: number;
+  descuentoSalud: number;
+  descuentoAfc: number;
+  impuestoUnico: number;
+  otrosDescuentos: number;
+  totalDescuentos: number;
+  sueldoLiquido: number;
+  estado: 'BORRADOR' | 'APROBADA' | 'PAGADA';
+  centralizada: boolean;
+  fechaCreacion: string;
+  fechaPago?: string;
 }

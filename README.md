@@ -31,6 +31,7 @@ Interfaz de usuario moderna de **Datrah Systems ERP (Facturación ERP)**, orient
 - **Clientes**: Gestión centralizada de clientes e información fiscal.
 - **Tesorería / Finanzas**: Flujo de caja real, **Flujo de Caja Proyectado (30/60/90 días)**, **Pre-cálculo Tributario F29 (IVA Mensual)**, Cuentas por Cobrar (CxC), Cuentas por Pagar (CxP), registro de abonos y **Conciliación Bancaria** (importación de cartolas bancarias Excel/CSV respaldadas en PostgreSQL con emparejamiento automático o manual).
 - **Gestión MSP & Conector MCP**: Contratos recurrentes (MRR mensual/trimestral/anual con avance de ciclo), Mesa de Ayuda (tickets con horas facturables) y panel informativo del servidor **MCP (Model Context Protocol JSON-RPC 2.0)** integrado.
+- **Remuneraciones & Liquidaciones**: Ficha de trabajadores (AFP, Salud, contrato), cálculo automático de liquidaciones (gratificación legal, AFP, Salud, AFC, Impuesto Único), emisión de **PDF**, exportación **LRE (CSV)** y centralización contable.
 - **Contabilidad (ERP)**: Plan de cuentas, comprobantes de doble partida (Libro Diario), Libro Mayor, Balance General y Estado de Resultados.
 - **Administración**: Gestión de usuarios, control de acceso por roles (`ADMIN`, `GERENCIA`, `VENTAS`, `BODEGA`, `FINANZAS`) y auditoría de bitácora.
 - **Productividad**:

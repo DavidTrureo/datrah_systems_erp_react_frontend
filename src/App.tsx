@@ -3,7 +3,7 @@ import Login from './pages/Login';
 import { api, type LoginResponse, type Producto } from './api';
 import { useToast } from './context/ToastContext';
 import { initPushNotifications } from './utils/pushNotifications';
-import { LayoutDashboard, ShoppingCart, Package, Users, Truck, LogOut, Bell, DollarSign, Book, FileText, Menu, X, Search, Loader2, Repeat } from 'lucide-react';
+import { LayoutDashboard, ShoppingCart, Package, Users, Truck, LogOut, Bell, DollarSign, Book, FileText, Menu, X, Search, Loader2, Repeat, Briefcase } from 'lucide-react';
 
 // Carga diferida (Code Splitting) para que la pantalla inicial cargue en milisegundos
 const Dashboard = lazy(() => import('./pages/Dashboard'));
@@ -17,10 +17,11 @@ const Administracion = lazy(() => import('./pages/Administracion'));
 const Contabilidad = lazy(() => import('./pages/Contabilidad'));
 const Cotizaciones = lazy(() => import('./pages/Cotizaciones'));
 const Msp = lazy(() => import('./pages/Msp'));
+const Remuneraciones = lazy(() => import('./pages/Remuneraciones'));
 const Copilot = lazy(() => import('./components/Copilot').then(m => ({ default: m.Copilot })));
 const CommandPalette = lazy(() => import('./components/CommandPalette').then(m => ({ default: m.CommandPalette })));
 
-type ViewType = 'dashboard' | 'facturacion' | 'cotizaciones' | 'inventario' | 'clientes' | 'compras' | 'proveedores' | 'finanzas' | 'administracion' | 'contabilidad' | 'msp';
+type ViewType = 'dashboard' | 'facturacion' | 'cotizaciones' | 'inventario' | 'clientes' | 'compras' | 'proveedores' | 'finanzas' | 'administracion' | 'contabilidad' | 'msp' | 'remuneraciones';
 
 export default function App() {
   const { showSuccess } = useToast();
@@ -166,6 +167,8 @@ export default function App() {
         return canViewContabilidad ? <Contabilidad /> : <Dashboard onNavigate={handleNavigate} currentUser={currentUser} />;
       case 'msp':
         return canViewMsp ? <Msp /> : <Dashboard onNavigate={handleNavigate} currentUser={currentUser} />;
+      case 'remuneraciones':
+        return canViewFinanzas ? <Remuneraciones /> : <Dashboard onNavigate={handleNavigate} currentUser={currentUser} />;
       case 'administracion':
         return canViewAdmin ? <Administracion /> : <Dashboard onNavigate={handleNavigate} currentUser={currentUser} />;
       default:
@@ -301,6 +304,14 @@ export default function App() {
                 <a href="#contabilidad" onClick={() => handleNavigate('contabilidad')}>
                   <Book size={20} />
                   <span>Contabilidad (ERP)</span>
+                </a>
+              </li>
+            )}
+            {canViewFinanzas && (
+              <li className={`nav-item ${activeView === 'remuneraciones' ? 'active' : ''}`}>
+                <a href="#remuneraciones" onClick={() => handleNavigate('remuneraciones')}>
+                  <Briefcase size={20} />
+                  <span>Remuneraciones</span>
                 </a>
               </li>
             )}
