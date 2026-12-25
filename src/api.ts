@@ -381,6 +381,42 @@ export const api = {
   registrarAbonoCxP: (id: number, data: { monto: number; metodoPago: string; notas?: string }) => 
     request<any>(`/finanzas/cxp/${id}/abono`, { method: 'POST', body: JSON.stringify(data) }),
   getFinanzasTransacciones: () => request<TransaccionCaja[]>('/finanzas/transacciones'),
+  getConciliacionMovimientos: () => request<MovimientoBancarioAPI[]>('/finanzas/conciliacion'),
+  importarConciliacion: (movimientos: Omit<MovimientoBancarioAPI, 'id' | 'estado'>[]) =>
+    request<MovimientoBancarioAPI[]>('/finanzas/conciliacion/importar', { method: 'POST', body: JSON.stringify(movimientos) }),
+  conciliarMovimiento: (id: number, documentoConciliado?: string) =>
+    request<MovimientoBancarioAPI>(`/finanzas/conciliacion/${id}/conciliar`, { method: 'POST', body: JSON.stringify({ documentoConciliado }) }),
+  autoConciliar: () => request<{ conciliados: number; pendientesRestantes: number }>('/finanzas/conciliacion/auto', { method: 'POST' }),
+  eliminarMovimientoBancario: (id: number) => request<void>(`/finanzas/conciliacion/${id}`, { method: 'DELETE' }),
+  getProyeccionFlujoCaja: () => request<ProyeccionFlujoCaja>('/finanzas/proyeccion'),
+  getResumenF29: (anio?: number, mes?: number) => {
+    const params = new URLSearchParams();
+    if (anio) params.set('anio', String(anio));
+    if (mes) params.set('mes', String(mes));
+    const qs = params.toString();
+    return request<ResumenF29>(`/finanzas/f29${qs ? `?${qs}` : ''}`);
+  },
+
+  // Módulo MSP (Contratos Recurrentes y Tickets de Soporte)
+  getContratosMsp: () => request<ContratoRecurrente[]>('/msp/contratos'),
+  crearContratoMsp: (data: { clienteId: number; nombrePlan: string; descripcion?: string; montoMensual: number; frecuencia: string; diaCobro: number }) =>
+    request<ContratoRecurrente>('/msp/contratos', { method: 'POST', body: JSON.stringify(data) }),
+  cambiarEstadoContratoMsp: (id: number, estado: string) =>
+    request<ContratoRecurrente>(`/msp/contratos/${id}/estado`, { method: 'PUT', body: JSON.stringify({ estado }) }),
+  cobrarContratoMsp: (id: number) =>
+    request<ContratoRecurrente>(`/msp/contratos/${id}/cobrar`, { method: 'POST' }),
+  eliminarContratoMsp: (id: number) =>
+    request<void>(`/msp/contratos/${id}`, { method: 'DELETE' }),
+  getTicketsMsp: () => request<TicketSoporte[]>('/msp/tickets'),
+  crearTicketMsp: (data: { clienteId: number; titulo: string; descripcion?: string; prioridad: string; horasTrabajadas?: number; tarifaHora?: number }) =>
+    request<TicketSoporte>('/msp/tickets', { method: 'POST', body: JSON.stringify(data) }),
+  actualizarTicketMsp: (id: number, data: { estado?: string; horasTrabajadas?: number; tarifaHora?: number; prioridad?: string }) =>
+    request<TicketSoporte>(`/msp/tickets/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
+  eliminarTicketMsp: (id: number) =>
+    request<void>(`/msp/tickets/${id}`, { method: 'DELETE' }),
+
+  // MCP (Model Context Protocol)
+  getMcpInfo: () => request<{ protocol: string; serverName: string; version: string; endpoint: string }>('/mcp/info'),
 
   // Contabilidad (ERP)
   getCuentasContables: () => request<CuentaContable[]>('/contabilidad/cuentas'),
@@ -444,4 +480,68 @@ export interface ComprobanteContable {
   glosa: string;
   estado: string;
   detalles: DetalleComprobante[];
+}
+
+export interface MovimientoBancarioAPI {
+  id: number;
+  banco: string;
+  fecha: string;
+  descripcion: string;
+  referencia?: string;
+  monto: number;
+  tipo: 'ABONO' | 'CARGO';
+  estado: 'PENDIENTE' | 'CONCILIADO';
+  documentoConciliado?: string;
+}
+
+export interface ProyeccionFlujoCaja {
+  saldoActual: number;
+  ingresosRecurrentesMensuales: number;
+  cxcPendiente: number;
+  cxpPendiente: number;
+  horizonte: {
+    periodo: string;
+    saldoProyectado: number;
+    ingresosEsperados: number;
+    egresosEsperados: number;
+  }[];
+}
+
+export interface ResumenF29 {
+  periodo: string;
+  cantidadFacturasVenta: number;
+  ventasNetas: number;
+  ivaDebito: number;
+  ventasTotales: number;
+  cantidadCompras: number;
+  comprasNetas: number;
+  ivaCredito: number;
+  comprasTotales: number;
+  ivaAPagar: number;
+  remanenteCreditoFiscal: number;
+}
+
+export interface ContratoRecurrente {
+  id: number;
+  cliente: Cliente;
+  nombrePlan: string;
+  descripcion?: string;
+  montoMensual: number;
+  frecuencia: 'MENSUAL' | 'TRIMESTRAL' | 'ANUAL';
+  diaCobro: number;
+  proximaFechaCobro: string;
+  estado: 'ACTIVO' | 'PAUSADO' | 'FINALIZADO';
+}
+
+export interface TicketSoporte {
+  id: number;
+  cliente: Cliente;
+  titulo: string;
+  descripcion?: string;
+  prioridad: 'BAJA' | 'MEDIA' | 'ALTA' | 'CRITICA';
+  estado: 'ABIERTO' | 'EN_PROCESO' | 'RESUELTO' | 'FACTURADO';
+  horasTrabajadas: number;
+  tarifaHora: number;
+  fechaCreacion: string;
+  fechaCierre?: string;
 }

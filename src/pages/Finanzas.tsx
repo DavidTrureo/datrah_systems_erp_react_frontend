@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useToast } from '../context/ToastContext';
-import { api, type Factura, type Compra, type FinanzasResumen, type TransaccionCaja } from '../api';
+import { api, type Factura, type Compra, type FinanzasResumen, type TransaccionCaja, type ProyeccionFlujoCaja, type ResumenF29 } from '../api';
 import ConciliacionBancaria from '../components/ConciliacionBancaria';
 import { CustomSelect } from '../components/CustomSelect';
 import { 
@@ -13,7 +13,9 @@ import {
   PlusCircle, 
   FileText,
   Calendar,
-  Building2
+  Building2,
+  Calculator,
+  LineChart
 } from 'lucide-react';
 
 export default function Finanzas() {
@@ -22,8 +24,12 @@ export default function Finanzas() {
   const [cxcList, setCxcList] = useState<Factura[]>([]);
   const [cxpList, setCxpList] = useState<Compra[]>([]);
   const [transacciones, setTransacciones] = useState<TransaccionCaja[]>([]);
+  const [proyeccion, setProyeccion] = useState<ProyeccionFlujoCaja | null>(null);
+  const [f29, setF29] = useState<ResumenF29 | null>(null);
+  const [f29Anio, setF29Anio] = useState<number>(new Date().getFullYear());
+  const [f29Mes, setF29Mes] = useState<number>(new Date().getMonth() + 1);
   const [loading, setLoading] = useState(true);
-  const [activeTab, setActiveTab] = useState<'caja' | 'cxc' | 'cxp' | 'historial' | 'conciliacion'>('caja');
+  const [activeTab, setActiveTab] = useState<'caja' | 'cxc' | 'cxp' | 'historial' | 'conciliacion' | 'proyeccion' | 'f29'>('caja');
 
   // Modal de Abono
   const [showAbonoModal, setShowAbonoModal] = useState(false);
@@ -45,16 +51,20 @@ export default function Finanzas() {
   async function loadData() {
     setLoading(true);
     try {
-      const [resumenRes, cxcRes, cxpRes, txRes] = await Promise.all([
+      const [resumenRes, cxcRes, cxpRes, txRes, proyRes, f29Res] = await Promise.all([
         api.getFinanzasResumen(),
         api.getFinanzasCxC(),
         api.getFinanzasCxP(),
-        api.getFinanzasTransacciones()
+        api.getFinanzasTransacciones(),
+        api.getProyeccionFlujoCaja().catch(() => null),
+        api.getResumenF29(f29Anio, f29Mes).catch(() => null)
       ]);
       setResumen(resumenRes);
       setCxcList(cxcRes);
       setCxpList(cxpRes);
       setTransacciones(txRes);
+      setProyeccion(proyRes);
+      setF29(f29Res);
     } catch (err) {
       console.error("Error al cargar finanzas:", err);
     } finally {
@@ -221,6 +231,18 @@ export default function Finanzas() {
         >
           <Building2 size={16} /> Conciliación Bancaria
         </button>
+        <button 
+          className={`btn ${activeTab === 'proyeccion' ? 'btn-primary' : 'btn-secondary'} flex items-center gap-2`}
+          onClick={() => setActiveTab('proyeccion')}
+        >
+          <LineChart size={16} /> Proyección 30/60/90d
+        </button>
+        <button 
+          className={`btn ${activeTab === 'f29' ? 'btn-primary' : 'btn-secondary'} flex items-center gap-2`}
+          onClick={() => setActiveTab('f29')}
+        >
+          <Calculator size={16} /> Pre-cálculo F29 (IVA)
+        </button>
       </div>
 
       {/* CONTENIDO DE PESTAÑAS */}
@@ -231,6 +253,130 @@ export default function Finanzas() {
             cxpList={cxpList}
             onRefreshFinanzas={loadData}
           />
+        </div>
+      ) : activeTab === 'proyeccion' ? (
+        <div className="mt-5">
+          <div className="card">
+            <h2 className="mb-2 flex-center-gap-8"><LineChart size={20} className="text-cyan" /> Flujo de Caja Proyectado (30 / 60 / 90 Días)</h2>
+            <p className="text-secondary mb-5">Proyección automática combinando saldo real en caja, cuentas por cobrar, cuentas por pagar y contratos recurrentes MSP activos.</p>
+            {proyeccion ? (
+              <>
+                <div className="grid-stats mb-6">
+                  <div className="card-stat">
+                    <span className="card-stat-label">Saldo Actual</span>
+                    <div className="card-stat-value text-white">${proyeccion.saldoActual.toLocaleString('es-CL')}</div>
+                  </div>
+                  <div className="card-stat">
+                    <span className="card-stat-label">MRR Contratos MSP</span>
+                    <div className="card-stat-value text-success">+${proyeccion.ingresosRecurrentesMensuales.toLocaleString('es-CL')}/mes</div>
+                  </div>
+                  <div className="card-stat">
+                    <span className="card-stat-label">CxC por Recaudar</span>
+                    <div className="card-stat-value text-primary">+${proyeccion.cxcPendiente.toLocaleString('es-CL')}</div>
+                  </div>
+                  <div className="card-stat">
+                    <span className="card-stat-label">CxP por Liquidar</span>
+                    <div className="card-stat-value text-danger">-${proyeccion.cxpPendiente.toLocaleString('es-CL')}</div>
+                  </div>
+                </div>
+                <div className="table-responsive">
+                  <table className="data-table">
+                    <thead>
+                      <tr>
+                        <th>Horizonte</th>
+                        <th className="text-right">Ingresos Esperados</th>
+                        <th className="text-right">Egresos Esperados</th>
+                        <th className="text-right">Saldo Proyectado</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {proyeccion.horizonte.map((h) => (
+                        <tr key={h.periodo}>
+                          <td className="font-semibold text-white">{h.periodo}</td>
+                          <td className="text-right text-success">+${h.ingresosEsperados.toLocaleString('es-CL')}</td>
+                          <td className="text-right text-danger">-${h.egresosEsperados.toLocaleString('es-CL')}</td>
+                          <td className={`text-right font-bold ${h.saldoProyectado >= 0 ? 'text-primary' : 'text-danger'}`}>
+                            ${h.saldoProyectado.toLocaleString('es-CL')}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </>
+            ) : (
+              <p className="text-muted">No se pudo calcular la proyección.</p>
+            )}
+          </div>
+        </div>
+      ) : activeTab === 'f29' ? (
+        <div className="mt-5">
+          <div className="card">
+            <div className="flex-between-center flex-wrap gap-4 mb-5">
+              <div>
+                <h2 className="mb-1 flex-center-gap-8"><Calculator size={20} className="text-cyan" /> Resumen Tributario F29 (IVA Mensual)</h2>
+                <p className="text-secondary text-sm">Cruce automático de IVA Débito Fiscal (ventas) vs. IVA Crédito Fiscal (compras) listo para declarar en el SII.</p>
+              </div>
+              <div className="flex items-center gap-2">
+                <input
+                  type="number"
+                  min={2020}
+                  max={2035}
+                  value={f29Anio}
+                  onChange={(e) => setF29Anio(Number(e.target.value))}
+                  className="form-control w-24"
+                />
+                <select
+                  value={f29Mes}
+                  onChange={(e) => setF29Mes(Number(e.target.value))}
+                  className="form-control w-36"
+                >
+                  {['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'].map((m, i) => (
+                    <option key={m} value={i + 1}>{m}</option>
+                  ))}
+                </select>
+                <button
+                  className="btn btn-primary"
+                  onClick={async () => {
+                    try {
+                      const res = await api.getResumenF29(f29Anio, f29Mes);
+                      setF29(res);
+                    } catch {
+                      showError('Error al calcular F29 del período');
+                    }
+                  }}
+                >
+                  Calcular
+                </button>
+              </div>
+            </div>
+            {f29 ? (
+              <div className="grid-stats">
+                <div className="card-stat">
+                  <span className="card-stat-label">IVA Débito ({f29.cantidadFacturasVenta} ventas)</span>
+                  <div className="card-stat-value text-white">${f29.ivaDebito.toLocaleString('es-CL')}</div>
+                  <div className="text-xs text-muted mt-1">Neto: ${f29.ventasNetas.toLocaleString('es-CL')}</div>
+                </div>
+                <div className="card-stat">
+                  <span className="card-stat-label">IVA Crédito ({f29.cantidadCompras} compras)</span>
+                  <div className="card-stat-value text-success">${f29.ivaCredito.toLocaleString('es-CL')}</div>
+                  <div className="text-xs text-muted mt-1">Neto: ${f29.comprasNetas.toLocaleString('es-CL')}</div>
+                </div>
+                <div className="card-stat">
+                  <span className="card-stat-label">IVA Determinado a Pagar</span>
+                  <div className="card-stat-value text-warning">${f29.ivaAPagar.toLocaleString('es-CL')}</div>
+                  <div className="text-xs text-muted mt-1">Período {f29.periodo}</div>
+                </div>
+                <div className="card-stat">
+                  <span className="card-stat-label">Remanente Crédito Fiscal</span>
+                  <div className="card-stat-value text-primary">${f29.remanenteCreditoFiscal.toLocaleString('es-CL')}</div>
+                  <div className="text-xs text-muted mt-1">A favor próximo mes</div>
+                </div>
+              </div>
+            ) : (
+              <p className="text-muted">Selecciona un período y presiona Calcular.</p>
+            )}
+          </div>
         </div>
       ) : (
         <div className="data-card mt-5 p-6">

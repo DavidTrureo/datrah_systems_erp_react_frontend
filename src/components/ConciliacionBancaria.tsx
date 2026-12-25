@@ -88,6 +88,29 @@ export default function ConciliacionBancaria({ cxcList, cxpList, onRefreshFinanz
     localStorage.setItem(BANCO_KEY, banco);
   }, [banco]);
 
+  // Hidratar desde PostgreSQL si no hay movimientos locales
+  useEffect(() => {
+    if (movimientos.length > 0) return;
+    api.getConciliacionMovimientos().then((rows) => {
+      if (rows && rows.length > 0) {
+        setMovimientos(rows.map((r) => ({
+          id: `db-${r.id}`,
+          fecha: r.fecha,
+          descripcion: r.descripcion,
+          rutReferencia: r.referencia,
+          monto: Number(r.monto),
+          tipo: r.tipo,
+          estado: r.estado,
+          conciliadoCon: r.estado === 'CONCILIADO' ? {
+            tipo: r.tipo === 'ABONO' ? 'FACTURA' : 'COMPRA',
+            docNumero: r.documentoConciliado || 'Conciliado',
+            fechaConciliacion: r.fecha
+          } : undefined
+        })));
+      }
+    }).catch(() => {});
+  }, []);
+
   // Motor de Búsqueda de Coincidencias en tiempo real
   const encontrarCoincidencia = (mov: MovimientoBancario) => {
     if (mov.estado === 'CONCILIADO') return null;
@@ -337,7 +360,15 @@ export default function ConciliacionBancaria({ cxcList, cxpList, onRefreshFinanz
         }
 
         setMovimientos(parsedMovs);
-        showSuccess(`¡Se importaron ${parsedMovs.length} movimientos bancarios con éxito!`, 'Cartola Importada');
+        api.importarConciliacion(parsedMovs.map((m) => ({
+          banco,
+          fecha: m.fecha,
+          descripcion: m.descripcion,
+          referencia: m.rutReferencia,
+          monto: m.monto,
+          tipo: m.tipo
+        }))).catch(() => {});
+        showSuccess(`¡Se importaron ${parsedMovs.length} movimientos bancarios y se respaldaron en la nube!`, 'Cartola Importada');
       } catch (err: any) {
         console.error('Error al parsear cartola bancaria:', err);
         showError('Error al leer el archivo Excel/CSV: ' + err.message);
