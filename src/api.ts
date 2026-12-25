@@ -423,6 +423,24 @@ export const api = {
   // MCP (Model Context Protocol)
   getMcpInfo: () => request<{ protocol: string; serverName: string; version: string; endpoint: string }>('/mcp/info'),
 
+  // Copilot IA con Aprendizaje Continuo y Normativa Chilena
+  consultarCopilot: (pregunta: string) =>
+    request<{ respuesta: string; fuente: string; conocimientoId?: number; aprendible?: boolean; preguntaOriginal?: string }>('/copilot/consultar', {
+      method: 'POST',
+      body: JSON.stringify({ pregunta }),
+    }),
+  enseniarCopilot: (pregunta: string, respuesta: string, palabrasClave?: string) =>
+    request<{ id: number; preguntaEjemplo: string }>('/copilot/enseniar', {
+      method: 'POST',
+      body: JSON.stringify({ pregunta, respuesta, palabrasClave: palabrasClave || '' }),
+    }),
+  votarCopilot: (id: number, util: boolean) =>
+    request<{ id: number; votosPositivos: number; votosNegativos: number }>(`/copilot/${id}/votar`, {
+      method: 'POST',
+      body: JSON.stringify({ util }),
+    }),
+  getSugerenciasCopilot: () => request<string[]>('/copilot/sugerencias'),
+
   // Remuneraciones / Nómina (Sueldos y Liquidaciones)
   getTrabajadores: () => request<Trabajador[]>('/remuneraciones/trabajadores'),
   crearTrabajador: (t: Partial<Trabajador>) => request<Trabajador>('/remuneraciones/trabajadores', { method: 'POST', body: JSON.stringify(t) }),

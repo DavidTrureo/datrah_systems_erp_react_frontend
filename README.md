@@ -36,7 +36,7 @@ Interfaz de usuario moderna de **Datrah Systems ERP (Facturación ERP)**, orient
 - **Administración**: Gestión de usuarios, control de acceso por roles (`ADMIN`, `GERENCIA`, `VENTAS`, `BODEGA`, `FINANZAS`) y auditoría de bitácora.
 - **Productividad**:
   - **Command Palette (`Ctrl+K` / `Cmd+K`)**: búsqueda global instantánea de páginas, clientes, productos, facturas y cuentas contables.
-  - **Datrah Copilot**: asistente flotante interactivo para consultas rápidas del ERP.
+  - **Datrah Copilot**: asistente flotante con aprendizaje continuo en PostgreSQL, consultas en vivo al ERP y base normativa chilena (SII / Código del Trabajo).
   - **Navegación Responsive**: sidebar off-canvas optimizado para escritorio y dispositivos móviles.
 
 ---
