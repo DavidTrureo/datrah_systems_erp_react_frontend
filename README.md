@@ -62,6 +62,7 @@ Disponible en `http://localhost:5173`.
 | `npm run build` | Verifica tipos (`tsc -b`) y genera el bundle de producción en `dist/` |
 | `npm run preview` | Previsualiza localmente el build de producción |
 | `npm run lint` | Ejecuta el linter `oxlint` |
+| `npm run test` | Ejecuta las pruebas unitarias con **Vitest** |
 | `npm run cap:sync` | Compila la web y sincroniza el proyecto Android |
 | `npm run cap:build` | Genera APK debug (`DatrahERP.apk`) |
 | `npm run cap:build:release` | Genera APK release (`DatrahERP-Release.apk`) y actualiza `public/DatrahERP.apk` |

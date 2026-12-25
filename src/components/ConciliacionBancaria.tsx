@@ -2,7 +2,7 @@ import React, { useState, useEffect, useMemo, useRef } from 'react';
 import * as XLSX from 'xlsx';
 import { exportJsonToExcel } from '../utils/excelExport';
 import { useToast } from '../context/ToastContext';
-import { api, type Factura, type Compra } from '../api';
+import { api, type Factura, type Compra, type ReglaConciliacion } from '../api';
 import { CustomSelect } from './CustomSelect';
 import {
   Building2,
@@ -74,6 +74,14 @@ export default function ConciliacionBancaria({ cxcList, cxpList, onRefreshFinanz
   // Modal de Asociación Manual
   const [modalAsociarMov, setModalAsociarMov] = useState<MovimientoBancario | null>(null);
   const [manualDocId, setManualDocId] = useState<string>('');
+
+  // Motor de Reglas Automáticas (Estilo Clay)
+  const [showReglasModal, setShowReglasModal] = useState(false);
+  const [reglas, setReglas] = useState<ReglaConciliacion[]>([]);
+  const [reglaNombre, setReglaNombre] = useState('');
+  const [reglaPatron, setReglaPatron] = useState('');
+  const [reglaTipo, setReglaTipo] = useState<'CARGO' | 'ABONO' | 'CUALQUIERA'>('CARGO');
+  const [reglaCategoria, setReglaCategoria] = useState('Gastos Bancarios');
 
   // Guardar en localStorage
   useEffect(() => {
@@ -604,7 +612,57 @@ export default function ConciliacionBancaria({ cxcList, cxpList, onRefreshFinanz
             className="btn btn-primary flex items-center gap-1.5 text-xs md:text-sm py-2 px-3.5 shadow-lg shadow-indigo-500/20"
             title="Importar archivo Excel o CSV descargado desde tu banco"
           >
-            <UploadCloud size={16} /> Subir Cartola Excel / CSV
+            <UploadCloud size={16} /> Importar Cartola
+          </button>
+
+          <button
+            type="button"
+            onClick={async () => {
+              try {
+                const list = await api.getReglasConciliacion();
+                setReglas(list);
+                setShowReglasModal(true);
+              } catch {
+                showError('Error al cargar reglas automáticas');
+              }
+            }}
+            className="btn btn-secondary flex items-center gap-1.5 text-xs md:text-sm py-2 px-3.5"
+            title="Configurar reglas automáticas estilo Clay"
+          >
+            <Sparkles size={16} className="text-sky-400" /> Reglas Automáticas
+          </button>
+
+          <button
+            type="button"
+            onClick={async () => {
+              try {
+                const res = await api.autoConciliar();
+                const rows = await api.getConciliacionMovimientos();
+                if (rows && rows.length > 0) {
+                  setMovimientos(rows.map((r) => ({
+                    id: `db-${r.id}`,
+                    fecha: r.fecha,
+                    descripcion: r.descripcion,
+                    rutReferencia: r.referencia,
+                    monto: Number(r.monto),
+                    tipo: r.tipo,
+                    estado: r.estado,
+                    conciliadoCon: r.estado === 'CONCILIADO' ? {
+                      tipo: r.tipo === 'ABONO' ? 'FACTURA' : 'COMPRA',
+                      docNumero: r.documentoConciliado || 'Conciliado',
+                      fechaConciliacion: r.fecha
+                    } : undefined
+                  })));
+                }
+                showSuccess(`Auto-conciliación completada: ${res.conciliados} conciliados (${res.porRegla || 0} por reglas, ${res.porCoincidencia || 0} por coincidencia).`);
+              } catch {
+                showError('Error al ejecutar auto-conciliación en servidor');
+              }
+            }}
+            className="btn btn-secondary flex items-center gap-1.5 text-xs md:text-sm py-2 px-3.5"
+            title="Ejecutar motor de reglas y coincidencia en PostgreSQL"
+          >
+            <CheckCheck size={16} className="text-emerald-400" /> Auto-Conciliar (Nube)
           </button>
 
           <button
@@ -1039,6 +1097,92 @@ export default function ConciliacionBancaria({ cxcList, cxpList, onRefreshFinanz
                 )}
               </tbody>
             </table>
+          </div>
+        </div>
+      )}
+
+      {/* MODAL: Reglas Automáticas de Conciliación (Estilo Clay) */}
+      {showReglasModal && (
+        <div className="modal-overlay">
+          <div className="modal-content modal-content-md max-w-2xl">
+            <div className="flex-between-center mb-4">
+              <h2 className="flex items-center gap-2">
+                <Sparkles size={20} className="text-sky-400" /> Motor de Reglas Automáticas (Estilo Clay)
+              </h2>
+              <button className="btn btn-secondary" onClick={() => setShowReglasModal(false)}>Cerrar</button>
+            </div>
+            <p className="text-xs text-muted mb-4">
+              Define palabras clave para que el ERP concilie y categorice movimientos bancarios automáticamente al ejecutar Auto-Conciliar.
+            </p>
+            <form
+              onSubmit={async (e) => {
+                e.preventDefault();
+                if (!reglaNombre.trim() || !reglaPatron.trim()) return;
+                try {
+                  await api.crearReglaConciliacion({
+                    nombre: reglaNombre.trim(),
+                    patronTexto: reglaPatron.trim(),
+                    tipoMovimiento: reglaTipo,
+                    categoriaDestino: reglaCategoria.trim() || 'Gastos Generales',
+                    prioridad: 10
+                  });
+                  setReglaNombre('');
+                  setReglaPatron('');
+                  const list = await api.getReglasConciliacion();
+                  setReglas(list);
+                  showSuccess('Regla creada correctamente');
+                } catch {
+                  showError('No se pudo crear la regla');
+                }
+              }}
+              className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5 p-3 rounded-xl bg-white/[0.03] border border-white/10"
+            >
+              <input className="form-control" placeholder="Nombre (ej: Comisión Banco)" value={reglaNombre} onChange={(e) => setReglaNombre(e.target.value)} required />
+              <input className="form-control" placeholder="Si descripción contiene (ej: COMISION)" value={reglaPatron} onChange={(e) => setReglaPatron(e.target.value)} required />
+              <select className="form-control" value={reglaTipo} onChange={(e) => setReglaTipo(e.target.value as any)}>
+                <option value="CARGO">Solo Cargos (Egresos)</option>
+                <option value="ABONO">Solo Abonos (Ingresos)</option>
+                <option value="CUALQUIERA">Cualquier Movimiento</option>
+              </select>
+              <div className="flex gap-2">
+                <input className="form-control flex-1" placeholder="Categoría destino" value={reglaCategoria} onChange={(e) => setReglaCategoria(e.target.value)} />
+                <button type="submit" className="btn btn-primary">Agregar</button>
+              </div>
+            </form>
+            <div className="space-y-2 max-h-64 overflow-y-auto">
+              {reglas.length === 0 ? (
+                <p className="text-sm text-muted text-center py-4">Aún no hay reglas creadas.</p>
+              ) : reglas.map((r) => (
+                <div key={r.id} className="flex justify-between items-center p-2.5 rounded-lg bg-white/[0.02] border border-white/10 text-sm">
+                  <div>
+                    <div className="font-semibold text-white">{r.nombre} <span className="badge badge-info ml-1">{r.tipoMovimiento}</span></div>
+                    <div className="text-xs text-muted">Contiene: <code>{r.patronTexto}</code> → {r.categoriaDestino}</div>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      className={`btn btn-sm ${r.activo ? 'btn-primary' : 'btn-secondary'}`}
+                      onClick={async () => {
+                        await api.toggleReglaConciliacion(r.id);
+                        setReglas(await api.getReglasConciliacion());
+                      }}
+                    >
+                      {r.activo ? 'Activa' : 'Pausada'}
+                    </button>
+                    <button
+                      type="button"
+                      className="btn btn-danger btn-sm"
+                      onClick={async () => {
+                        await api.eliminarReglaConciliacion(r.id);
+                        setReglas(await api.getReglasConciliacion());
+                      }}
+                    >
+                      <Trash2 size={14} />
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       )}

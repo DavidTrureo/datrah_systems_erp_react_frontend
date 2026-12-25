@@ -386,8 +386,13 @@ export const api = {
     request<MovimientoBancarioAPI[]>('/finanzas/conciliacion/importar', { method: 'POST', body: JSON.stringify(movimientos) }),
   conciliarMovimiento: (id: number, documentoConciliado?: string) =>
     request<MovimientoBancarioAPI>(`/finanzas/conciliacion/${id}/conciliar`, { method: 'POST', body: JSON.stringify({ documentoConciliado }) }),
-  autoConciliar: () => request<{ conciliados: number; pendientesRestantes: number }>('/finanzas/conciliacion/auto', { method: 'POST' }),
+  autoConciliar: () => request<{ conciliados: number; porRegla?: number; porCoincidencia?: number; pendientesRestantes: number }>('/finanzas/conciliacion/auto', { method: 'POST' }),
   eliminarMovimientoBancario: (id: number) => request<void>(`/finanzas/conciliacion/${id}`, { method: 'DELETE' }),
+  getReglasConciliacion: () => request<ReglaConciliacion[]>('/finanzas/reglas'),
+  crearReglaConciliacion: (regla: Omit<ReglaConciliacion, 'id' | 'activo'>) =>
+    request<ReglaConciliacion>('/finanzas/reglas', { method: 'POST', body: JSON.stringify(regla) }),
+  toggleReglaConciliacion: (id: number) => request<ReglaConciliacion>(`/finanzas/reglas/${id}/toggle`, { method: 'PUT' }),
+  eliminarReglaConciliacion: (id: number) => request<void>(`/finanzas/reglas/${id}`, { method: 'DELETE' }),
   getProyeccionFlujoCaja: () => request<ProyeccionFlujoCaja>('/finanzas/proyeccion'),
   getResumenF29: (anio?: number, mes?: number) => {
     const params = new URLSearchParams();
@@ -544,4 +549,14 @@ export interface TicketSoporte {
   tarifaHora: number;
   fechaCreacion: string;
   fechaCierre?: string;
+}
+
+export interface ReglaConciliacion {
+  id: number;
+  nombre: string;
+  patronTexto: string;
+  tipoMovimiento: 'ABONO' | 'CARGO' | 'CUALQUIERA';
+  categoriaDestino: string;
+  prioridad: number;
+  activo: boolean;
 }
