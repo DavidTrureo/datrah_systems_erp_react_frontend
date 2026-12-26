@@ -463,6 +463,27 @@ export const api = {
     const blob = await res.blob();
     await downloadOrShareBlob(blob, `LRE_${periodo || 'completo'}.csv`);
   },
+  descargarPreviredTxt: async (periodo?: string) => {
+    const currentUserRaw = localStorage.getItem('currentUser');
+    const token = currentUserRaw ? JSON.parse(currentUserRaw).token : null;
+    const res = await fetch(`${API_BASE_URL}/remuneraciones/previred${periodo ? `?periodo=${periodo}` : ''}`, {
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
+    });
+    if (!res.ok) throw new Error('Error al descargar Previred');
+    const blob = await res.blob();
+    await downloadOrShareBlob(blob, `PREVIRED_${periodo || 'completo'}.txt`);
+  },
+  getParametrosRemuneracion: (periodo?: string) =>
+    request<ParametrosRemuneracion>(`/remuneraciones/parametros${periodo ? `?periodo=${periodo}` : ''}`),
+  guardarParametrosRemuneracion: (params: ParametrosRemuneracion) =>
+    request<ParametrosRemuneracion>('/remuneraciones/parametros', { method: 'POST', body: JSON.stringify(params) }),
+
+  // Cierre de Períodos Contables, Notas de Crédito y Multi-Empresa
+  getCierresPeriodo: () => request<CierrePeriodo[]>('/contabilidad/cierres'),
+  toggleCierrePeriodo: (periodo: string) => request<CierrePeriodo>(`/contabilidad/cierres/${periodo}/toggle`, { method: 'POST' }),
+  emitirNotaCredito: (facturaId: number) => request<{ ok: boolean; mensaje: string }>(`/facturas/${facturaId}/nota-credito`, { method: 'POST' }),
+  getEmpresas: () => request<Empresa[]>('/empresas'),
+  crearEmpresa: (e: Omit<Empresa, 'id' | 'activo'>) => request<Empresa>('/empresas', { method: 'POST', body: JSON.stringify(e) }),
 
   // Contabilidad (ERP)
   getCuentasContables: () => request<CuentaContable[]>('/contabilidad/cuentas'),
@@ -646,4 +667,31 @@ export interface LiquidacionSueldo {
   centralizada: boolean;
   fechaCreacion: string;
   fechaPago?: string;
+}
+
+export interface ParametrosRemuneracion {
+  id?: number;
+  periodo: string;
+  uf: number;
+  utm: number;
+  imm: number;
+  topeAfpUf: number;
+  topeAfcUf: number;
+}
+
+export interface CierrePeriodo {
+  id: number;
+  periodo: string;
+  cerrado: boolean;
+  cerradoPor: string;
+  fechaCierre: string;
+}
+
+export interface Empresa {
+  id: number;
+  rut: string;
+  razonSocial: string;
+  giro?: string;
+  direccion?: string;
+  activo: boolean;
 }

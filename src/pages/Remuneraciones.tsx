@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { api, type LiquidacionSueldo, type Trabajador } from '../api';
+import { api, type LiquidacionSueldo, type Trabajador, type ParametrosRemuneracion } from '../api';
+import { formatPeriodoLatino } from '../utils/dateFormat';
 import { useToast } from '../context/ToastContext';
 import { CustomSelect } from '../components/CustomSelect';
 import jsPDF from 'jspdf';
@@ -36,6 +37,15 @@ export default function Remuneraciones() {
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
   });
   const [loading, setLoading] = useState(true);
+  const [showParamsModal, setShowParamsModal] = useState(false);
+  const [params, setParams] = useState<ParametrosRemuneracion>({
+    periodo: '',
+    uf: 38500,
+    utm: 67500,
+    imm: 500000,
+    topeAfpUf: 84.3,
+    topeAfcUf: 126.6
+  });
 
   // Modal Trabajador
   const [showTrabModal, setShowTrabModal] = useState(false);
@@ -69,12 +79,14 @@ export default function Remuneraciones() {
   async function cargarDatos() {
     setLoading(true);
     try {
-      const [trRes, liqRes] = await Promise.all([
+      const [trRes, liqRes, pRes] = await Promise.all([
         api.getTrabajadores(),
         api.getLiquidaciones(periodo),
+        api.getParametrosRemuneracion(periodo).catch(() => null)
       ]);
       setTrabajadores(trRes);
       setLiquidaciones(liqRes);
+      if (pRes) setParams(pRes);
     } catch {
       showError('Error al cargar módulo de Remuneraciones');
     } finally {
@@ -188,7 +200,7 @@ export default function Remuneraciones() {
             Cálculo de sueldos, AFP, Salud, AFC, generación de PDF, exportación LRE y centralización contable.
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <input
             type="month"
             value={periodo}
@@ -197,9 +209,21 @@ export default function Remuneraciones() {
           />
           <button
             className="btn btn-secondary flex items-center gap-2"
+            onClick={() => setShowParamsModal(true)}
+          >
+            Parámetros UF/UTM
+          </button>
+          <button
+            className="btn btn-secondary flex items-center gap-2"
+            onClick={() => api.descargarPreviredTxt(periodo).catch(() => showError('Error al exportar Previred'))}
+          >
+            <Download size={16} /> Previred
+          </button>
+          <button
+            className="btn btn-secondary flex items-center gap-2"
             onClick={() => api.descargarLreCsv(periodo).catch(() => showError('Error al exportar LRE'))}
           >
-            <FileSpreadsheet size={16} /> Exportar LRE (CSV)
+            <FileSpreadsheet size={16} /> LRE (CSV)
           </button>
         </div>
       </div>
@@ -215,7 +239,7 @@ export default function Remuneraciones() {
         </div>
         <div className="card-stat">
           <div className="card-stat-header">
-            <span className="card-stat-label">Nómina Líquida ({periodo})</span>
+            <span className="card-stat-label">Nómina Líquida ({formatPeriodoLatino(periodo)})</span>
             <div className="card-stat-icon icon-blue"><DollarSign size={20} /></div>
           </div>
           <div className="card-stat-value text-primary">${totalLiquidoMes.toLocaleString('es-CL')}</div>
@@ -251,7 +275,7 @@ export default function Remuneraciones() {
       ) : tab === 'liquidaciones' ? (
         <div className="card">
           <div className="flex-between-center mb-4">
-            <h2>Liquidaciones — Período {periodo}</h2>
+            <h2>Liquidaciones — Período {formatPeriodoLatino(periodo)}</h2>
             <button className="btn btn-primary flex items-center gap-2" onClick={() => setShowLiqModal(true)}>
               <PlusCircle size={16} /> Generar Liquidación
             </button>
@@ -423,6 +447,57 @@ export default function Remuneraciones() {
               <div className="sm:col-span-2 flex justify-end gap-3 mt-2">
                 <button type="button" className="btn btn-secondary" onClick={() => setShowTrabModal(false)}>Cancelar</button>
                 <button type="submit" className="btn btn-primary">Guardar Trabajador</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* Modal Parámetros Previsionales UF / UTM / IMM */}
+      {showParamsModal && (
+        <div className="modal-overlay">
+          <div className="modal-content modal-content-md">
+            <div className="flex-between-center mb-4">
+              <h2>Parámetros Previsionales ({formatPeriodoLatino(periodo)})</h2>
+              <button className="btn btn-secondary" onClick={() => setShowParamsModal(false)}>Cerrar</button>
+            </div>
+            <form
+              onSubmit={async (e) => {
+                e.preventDefault();
+                try {
+                  const saved = await api.guardarParametrosRemuneracion({ ...params, periodo });
+                  setParams(saved);
+                  showSuccess('Parámetros guardados correctamente');
+                  setShowParamsModal(false);
+                } catch {
+                  showError('Error al guardar parámetros');
+                }
+              }}
+              className="grid grid-cols-2 gap-3"
+            >
+              <div>
+                <label className="text-xs text-muted">Valor UF ($)</label>
+                <input type="number" step="0.01" className="form-control" value={params.uf} onChange={(e) => setParams({ ...params, uf: Number(e.target.value) })} required />
+              </div>
+              <div>
+                <label className="text-xs text-muted">Valor UTM ($)</label>
+                <input type="number" step="0.01" className="form-control" value={params.utm} onChange={(e) => setParams({ ...params, utm: Number(e.target.value) })} required />
+              </div>
+              <div>
+                <label className="text-xs text-muted">Sueldo Mínimo IMM ($)</label>
+                <input type="number" step="1" className="form-control" value={params.imm} onChange={(e) => setParams({ ...params, imm: Number(e.target.value) })} required />
+              </div>
+              <div>
+                <label className="text-xs text-muted">Tope Imponible AFP (UF)</label>
+                <input type="number" step="0.1" className="form-control" value={params.topeAfpUf} onChange={(e) => setParams({ ...params, topeAfpUf: Number(e.target.value) })} required />
+              </div>
+              <div className="col-span-2">
+                <label className="text-xs text-muted">Tope Seguro Cesantía AFC (UF)</label>
+                <input type="number" step="0.1" className="form-control" value={params.topeAfcUf} onChange={(e) => setParams({ ...params, topeAfcUf: Number(e.target.value) })} required />
+              </div>
+              <div className="col-span-2 flex justify-end gap-3 mt-2">
+                <button type="button" className="btn btn-secondary" onClick={() => setShowParamsModal(false)}>Cancelar</button>
+                <button type="submit" className="btn btn-primary">Guardar Parámetros</button>
               </div>
             </form>
           </div>

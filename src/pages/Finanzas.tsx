@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useToast } from '../context/ToastContext';
 import { api, type Factura, type Compra, type FinanzasResumen, type TransaccionCaja, type ProyeccionFlujoCaja, type ResumenF29 } from '../api';
+import { formatPeriodoLatino } from '../utils/dateFormat';
 import ConciliacionBancaria from '../components/ConciliacionBancaria';
 import { CustomSelect } from '../components/CustomSelect';
 import { 
@@ -365,7 +366,7 @@ export default function Finanzas() {
                 <div className="card-stat">
                   <span className="card-stat-label">IVA Determinado a Pagar</span>
                   <div className="card-stat-value text-warning">${f29.ivaAPagar.toLocaleString('es-CL')}</div>
-                  <div className="text-xs text-muted mt-1">Período {f29.periodo}</div>
+                  <div className="text-xs text-muted mt-1">Período {formatPeriodoLatino(f29.periodo)}</div>
                 </div>
                 <div className="card-stat">
                   <span className="card-stat-label">Remanente Crédito Fiscal</span>

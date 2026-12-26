@@ -1,6 +1,6 @@
 import { useState, useEffect, lazy, Suspense } from 'react';
 import Login from './pages/Login';
-import { api, type LoginResponse, type Producto } from './api';
+import { api, type LoginResponse, type Producto, type Empresa } from './api';
 import { useToast } from './context/ToastContext';
 import { initPushNotifications } from './utils/pushNotifications';
 import { LayoutDashboard, ShoppingCart, Package, Users, Truck, LogOut, Bell, DollarSign, Book, FileText, Menu, X, Search, Loader2, Repeat, Briefcase } from 'lucide-react';
@@ -30,6 +30,11 @@ export default function App() {
   const [loading, setLoading] = useState(true);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
+  const [empresas, setEmpresas] = useState<Empresa[]>([]);
+  const [empresaActivaId, setEmpresaActivaId] = useState<number>(() => {
+    const saved = localStorage.getItem('empresaActivaId');
+    return saved ? Number(saved) : 1;
+  });
 
   // Escuchar atajo de teclado universal Ctrl + K / Cmd + K
   useEffect(() => {
@@ -94,6 +99,7 @@ export default function App() {
       window.addEventListener('refresh-bajo-stock', checkBajoStock);
       // Chequear cada 15 segundos
       const interval = setInterval(checkBajoStock, 15000);
+      api.getEmpresas().then(setEmpresas).catch(() => {});
       
       return () => {
         window.removeEventListener('refresh-bajo-stock', checkBajoStock);
@@ -205,13 +211,30 @@ export default function App() {
           </button>
         </div>
 
-        {/* Info del usuario logueado */}
+        {/* Info del usuario logueado y Selector Multi-Empresa */}
         <div className="sidebar-user-section">
           <div className="sidebar-user-name">{currentUser.nombre}</div>
           <div className="sidebar-user-status">
             <span className="status-dot"></span>
             <span>{userRole}</span>
           </div>
+          {empresas.length > 0 && (
+            <select
+              aria-label="Empresa Activa"
+              value={empresaActivaId}
+              onChange={(e) => {
+                const id = Number(e.target.value);
+                setEmpresaActivaId(id);
+                localStorage.setItem('empresaActivaId', String(id));
+                showSuccess('Empresa activa cambiada');
+              }}
+              className="form-control mt-2 text-xs py-1"
+            >
+              {empresas.map((emp) => (
+                <option key={emp.id} value={emp.id}>{emp.razonSocial}</option>
+              ))}
+            </select>
+          )}
         </div>
 
         <nav className="sidebar-nav">

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useToast } from '../context/ToastContext';
-import { api, type CuentaContable, type ComprobanteContable, type DetalleComprobante, type BalanceGeneralReport, type EstadoResultadosReport, type LibroMayorRow } from '../api';
+import { api, type CuentaContable, type ComprobanteContable, type DetalleComprobante, type BalanceGeneralReport, type EstadoResultadosReport, type LibroMayorRow, type CierrePeriodo } from '../api';
+import { formatPeriodoLatino } from '../utils/dateFormat';
 import { PlusCircle, CheckCircle, XCircle, Search, FileText, ArrowRight, BookOpen, AlertCircle, TrendingUp, TrendingDown, Printer } from 'lucide-react';
 import { generarReporteTablaPDF } from '../utils/pdfGenerator';
 import { CustomSelect } from '../components/CustomSelect';
@@ -11,6 +12,12 @@ export default function Contabilidad() {
   const [comprobantes, setComprobantes] = useState<ComprobanteContable[]>([]);
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState<'plan' | 'diario' | 'nuevo' | 'balance' | 'resultados' | 'mayor'>('diario');
+  const [showCierreModal, setShowCierreModal] = useState(false);
+  const [cierres, setCierres] = useState<CierrePeriodo[]>([]);
+  const [cierrePeriodoInput, setCierrePeriodoInput] = useState(() => {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+  });
   const [balance, setBalance] = useState<BalanceGeneralReport | null>(null);
   const [resultados, setResultados] = useState<EstadoResultadosReport | null>(null);
   const [mayor, setMayor] = useState<LibroMayorRow[]>([]);
@@ -188,12 +195,27 @@ export default function Contabilidad() {
           <h1>Contabilidad General (ERP)</h1>
           <p className="text-muted mt-2">Motor de partida doble, libro diario, libro mayor y balances contables de la empresa.</p>
         </div>
-        <button 
-          className="btn btn-primary"
-          onClick={() => setActiveTab('nuevo')}
-        >
-          <PlusCircle size={18} /> Nuevo Comprobante
-        </button>
+        <div className="flex gap-2">
+          <button
+            className="btn btn-secondary"
+            onClick={async () => {
+              try {
+                setCierres(await api.getCierresPeriodo());
+                setShowCierreModal(true);
+              } catch {
+                showError('Error al cargar cierres de período');
+              }
+            }}
+          >
+            Cierre de Período
+          </button>
+          <button 
+            className="btn btn-primary"
+            onClick={() => setActiveTab('nuevo')}
+          >
+            <PlusCircle size={18} /> Nuevo Comprobante
+          </button>
+        </div>
       </div>
 
       <div className="module-tabs-nav">
@@ -850,6 +872,48 @@ export default function Contabilidad() {
             </div>
             <div className="mt-4 text-secondary font-mono">
               (Ingresos - Egresos)
+            </div>
+          </div>
+        </div>
+      )}
+      {showCierreModal && (
+        <div className="modal-overlay">
+          <div className="modal-content modal-content-md">
+            <div className="flex-between-center mb-4">
+              <h2>Cierre de Períodos Contables</h2>
+              <button className="btn btn-secondary" onClick={() => setShowCierreModal(false)}>Cerrar</button>
+            </div>
+            <p className="text-xs text-muted mb-4">
+              Un período cerrado bloquea nuevos asientos contables en ese mes para proteger declaraciones ya presentadas ante el SII.
+            </p>
+            <div className="flex gap-2 mb-4">
+              <input type="month" className="form-control flex-1" value={cierrePeriodoInput} onChange={(e) => setCierrePeriodoInput(e.target.value)} />
+              <button
+                className="btn btn-primary"
+                onClick={async () => {
+                  try {
+                    await api.toggleCierrePeriodo(cierrePeriodoInput);
+                    setCierres(await api.getCierresPeriodo());
+                    showSuccess(`Estado de período ${formatPeriodoLatino(cierrePeriodoInput)} actualizado`);
+                  } catch {
+                    showError('Error al actualizar cierre');
+                  }
+                }}
+              >
+                Cerrar / Reabrir
+              </button>
+            </div>
+            <div className="space-y-2 max-h-56 overflow-y-auto">
+              {cierres.length === 0 ? (
+                <p className="text-xs text-muted text-center py-3">No hay períodos cerrados aún.</p>
+              ) : cierres.map((c) => (
+                <div key={c.id} className="flex justify-between items-center p-2.5 rounded-lg bg-white/[0.03] border border-white/10 text-sm">
+                  <span className="font-semibold text-white">Período {formatPeriodoLatino(c.periodo)}</span>
+                  <span className={`badge ${c.cerrado ? 'badge-danger' : 'badge-success'}`}>
+                    {c.cerrado ? 'CERRADO' : 'ABIERTO'}
+                  </span>
+                </div>
+              ))}
             </div>
           </div>
         </div>
